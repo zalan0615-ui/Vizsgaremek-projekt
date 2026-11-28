@@ -1,3 +1,12 @@
+
+/* ============================================================
+   FOGLALKOZÁSOK OLDAL - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. FOGLALKOZÁSOK OLDAL CÍMSORA
+---------------------------------------------------------- */
+
 .classes-page .page-heading {
     padding-top:28px;
     padding-bottom:25px
@@ -5,6 +14,11 @@
 .classes-page h1 {
     font-size:clamp(58px,6.6vw,94px)
 }
+
+/* ----------------------------------------------------------
+   2. FOGLALKOZÁSOK FŐ TARTALMI RÉSZE
+---------------------------------------------------------- */
+
 .classes-outer {
     padding:31px;
     margin-top:0
@@ -21,6 +35,11 @@
     color:#999;
     margin-bottom:27px
 }
+
+/* ----------------------------------------------------------
+   3. FOGLALKOZÁSKÁRTYÁK ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .classes-grid {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
@@ -35,6 +54,11 @@
     border-radius:11px;
     padding:24px 20px 18px
 }
+
+/* ----------------------------------------------------------
+   4. FOGLALKOZÁSKÁRTYÁK SZÍNES JELÖLÉSE
+---------------------------------------------------------- */
+
 .class-item:before {
     content:'';
     position:absolute;
@@ -44,6 +68,11 @@
     height:3px;
     background:var(--class-color,var(--lime))
 }
+
+/* ----------------------------------------------------------
+   5. FOGLALKOZÁSOK NEVE ÉS LEÍRÁSA
+---------------------------------------------------------- */
+
 .class-item h3 {
     font-family:Inter,sans-serif;
     font-size:19px;
@@ -67,6 +96,11 @@
     margin-right:7px;
     vertical-align:middle
 }
+
+/* ----------------------------------------------------------
+   6. FOGLALKOZÁSKÁRTYÁK GOMBJAI
+---------------------------------------------------------- */
+
 .class-item .class-actions {
     display:flex;
     justify-content:space-between;
@@ -96,17 +130,32 @@
     line-height:24px;
     color:var(--lime)
 }
+
+/* ----------------------------------------------------------
+   7. FOGLALKOZÁSOK ALSÓ RÉSZE
+---------------------------------------------------------- */
+
 .class-bottom {
     border:1px solid #292929;
     border-radius:10px;
     min-height:49px;
     margin-top:18px
 }
+
+/* ----------------------------------------------------------
+   8. RESZPONZÍV NÉZET - 830PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:830px) {
     .classes-grid {
         grid-template-columns:repeat(2,1fr)
     }
 }
+
+/* ----------------------------------------------------------
+   9. RESZPONZÍV NÉZET - 570PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:570px) {
     .classes-grid {
         grid-template-columns:1fr
@@ -118,6 +167,10 @@
         padding-top:19px
     }
 }
+
+/* ----------------------------------------------------------
+   10. FOGLALKOZÁSOK EGYEDI SZÍNEI
+---------------------------------------------------------- */
 
 /* A foglalkozásokhoz saját színosztályt használunk, inline CSS nélkül. */
 .lesson-color-1 { --class-color:#8dbb33; }

@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +17,27 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="workouts">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. EDZÉSEK OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container workout-page">
+
+<!-- ----------------------------------------------------------
+   4. EDZÉSEK BEMUTATKOZÓ RÉSZE
+---------------------------------------------------------- -->
+
     <section class="workout-hero">
      <div class="workout-head">
       <span class="eyebrow">
@@ -32,6 +54,11 @@
        Akár izomépítés, zsírégetés vagy teljesítménynövelés a cél, nálunk megtalálod a neked való edzésformát.
       </p>
      </div>
+
+<!-- ----------------------------------------------------------
+   5. EDZÉSEK KÉPE ÉS KÉPFELIRATA
+---------------------------------------------------------- -->
+
      <div class="workout-photo">
       <div class="workout-photo-caption">
        <h3>
@@ -43,7 +70,17 @@
       </div>
      </div>
     </section>
+
+<!-- ----------------------------------------------------------
+   6. EDZÉSPROGRAMOK KÁRTYÁINAK ELRENDEZÉSE
+---------------------------------------------------------- -->
+
     <section class="workout-features row g-3">
+
+<!-- ----------------------------------------------------------
+   7. ERŐNLÉTI EDZÉS
+---------------------------------------------------------- -->
+
      <div class="col-12 col-sm-6 col-xl-3">
       <article class="feature-card h-100">
        <span>
@@ -59,6 +96,11 @@
        </p>
       </article>
      </div>
+
+<!-- ----------------------------------------------------------
+   8. FUNKCIONÁLIS EDZÉS
+---------------------------------------------------------- -->
+
      <div class="col-12 col-sm-6 col-xl-3">
       <article class="feature-card h-100">
        <span>
@@ -74,6 +116,11 @@
        </p>
       </article>
      </div>
+
+<!-- ----------------------------------------------------------
+   9. KARDIÓ EDZÉS
+---------------------------------------------------------- -->
+
      <div class="col-12 col-sm-6 col-xl-3">
       <article class="feature-card h-100">
        <span>
@@ -89,6 +136,11 @@
        </p>
       </article>
      </div>
+
+<!-- ----------------------------------------------------------
+   10. SZEMÉLYI EDZÉS
+---------------------------------------------------------- -->
+
      <div class="col-12 col-sm-6 col-xl-3">
       <article class="feature-card h-100">
        <span>
@@ -105,6 +157,11 @@
       </article>
      </div>
     </section>
+
+<!-- ----------------------------------------------------------
+   11. NÉPSZERŰ ÓRÁK ÉS NAVIGÁCIÓ
+---------------------------------------------------------- -->
+
     <section class="workout-action surface">
      <div>
       <h3>
@@ -114,6 +171,11 @@
        HIIT · Full Body · Mobility · Cross Training · Strength Class
       </p>
      </div>
+
+<!-- ----------------------------------------------------------
+   12. ÓRAREND ÉS BÉRLETEK GOMBOK
+---------------------------------------------------------- -->
+
      <div class="btn-row">
       <a class="btn" href="../Általános órarend/General_timetable.html">
        ÓRAREND
@@ -125,14 +187,31 @@
     </section>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   13. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   14. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   15. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   16. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>

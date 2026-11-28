@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +17,27 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="personal">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. SAJÁT ÓRAREND OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container personal-page">
+
+<!-- ----------------------------------------------------------
+   4. SAJÁT ÓRAREND OLDAL CÍMSORA
+---------------------------------------------------------- -->
+
     <section class="page-heading mb-2">
      <a class="back-link" href="../Edzések/Workout.html">
       ← Vissza
@@ -30,8 +52,18 @@
       Beszélj össze az edződdel, csinálj órarendet következő szintre.
      </p>
     </section>
+
+<!-- ----------------------------------------------------------
+   5. ÓRAREND TÁBLÁZAT KERETE ÉS GÖRGETÉSE
+---------------------------------------------------------- -->
+
     <section class="personal-table-shell">
      <div class="personal-table-scroll">
+
+<!-- ----------------------------------------------------------
+   6. ÓRAREND TÁBLÁZAT FEJLÉCE
+---------------------------------------------------------- -->
+
       <table class="personal-table table table-dark align-middle">
        <thead>
         <tr>
@@ -63,7 +95,17 @@
          </th>
         </tr>
        </thead>
+
+<!-- ----------------------------------------------------------
+   7. EDZŐK BEOSZTÁSÁNAK MEGJELENÍTÉSE
+---------------------------------------------------------- -->
+
        <tbody>
+
+<!-- ----------------------------------------------------------
+   8. KOVÁCS DÁVID ÓRARENDJE
+---------------------------------------------------------- -->
+
         <tr>
          <th>
           <span class="coach-avatar">
@@ -97,6 +139,11 @@
           —
          </td>
         </tr>
+
+<!-- ----------------------------------------------------------
+   9. TÓTH ESZTER ÓRARENDJE
+---------------------------------------------------------- -->
+
         <tr>
          <th>
           <span class="coach-avatar">
@@ -130,6 +177,11 @@
           —
          </td>
         </tr>
+
+<!-- ----------------------------------------------------------
+   10. NAGY MÁRK ÓRARENDJE
+---------------------------------------------------------- -->
+
         <tr>
          <th>
           <span class="coach-avatar">
@@ -163,10 +215,16 @@
           —
          </td>
         </tr>
+
        </tbody>
       </table>
      </div>
     </section>
+
+<!-- ----------------------------------------------------------
+   11. SAJÁT FOGLALÁSOK MEGJELENÍTÉSE
+---------------------------------------------------------- -->
+
     <section class="personal-bookings surface">
      <div class="personal-bookings-head">
       <h3>
@@ -176,19 +234,41 @@
        ÓRAREND
       </a>
      </div>
+
+<!-- ----------------------------------------------------------
+   12. FOGLALÁSOK DINAMIKUS BETÖLTÉSE
+---------------------------------------------------------- -->
+
      <div id="my-lessons">
      </div>
     </section>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   13. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   14. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   15. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   16. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>

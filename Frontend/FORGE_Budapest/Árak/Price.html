@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -9,10 +15,26 @@
     <link href="../mindegyik oldalhoz/General.css" rel="stylesheet" />
     <link href="style.css" rel="stylesheet" />
   </head>
+
   <body data-bs-theme="dark" data-page="price">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
     <header id="site-header"></header>
+
+<!-- ----------------------------------------------------------
+   3. ÁRAK OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
     <main class="page-main">
       <div class="container prices-page">
+
+<!-- ----------------------------------------------------------
+   4. ÁRAK OLDAL CÍMSORA
+---------------------------------------------------------- -->
+
         <section class="page-heading mb-2">
           <span class="eyebrow"> TAGSÁGOK </span>
           <h1>
@@ -25,7 +47,17 @@
             szolgáltatásokkal és korlátlan belépéssel.
           </p>
         </section>
+
+<!-- ----------------------------------------------------------
+   5. BÉRLETKÁRTYÁK ELRENDEZÉSE
+---------------------------------------------------------- -->
+
         <div class="price-cards row g-3" id="prices">
+
+<!-- ----------------------------------------------------------
+   6. NAPIJEGY
+---------------------------------------------------------- -->
+
           <div class="col-12 col-md-6 col-lg-4">
             <article class="price-card featured h-100">
               <h3>NAPIJEGY</h3>
@@ -41,6 +73,11 @@
               </div>
             </article>
           </div>
+
+<!-- ----------------------------------------------------------
+   7. HAVI TAGSÁG
+---------------------------------------------------------- -->
+
           <div class="col-12 col-md-6 col-lg-4">
             <article class="price-card h-100">
               <h3>HAVI TAGSÁG</h3>
@@ -57,6 +94,11 @@
               </div>
             </article>
           </div>
+
+<!-- ----------------------------------------------------------
+   8. PRÉMIUM+ TAGSÁG
+---------------------------------------------------------- -->
+
           <div class="col-12 col-md-6 col-lg-4">
             <article class="price-card h-100">
               <h3>PRÉMIUM+</h3>
@@ -73,16 +115,34 @@
               </div>
             </article>
           </div>
+
         </div>
       </div>
     </main>
+
+<!-- ----------------------------------------------------------
+   9. LÁBLÉC
+---------------------------------------------------------- -->
+
     <footer id="site-footer"></footer>
-    
+
+<!-- ----------------------------------------------------------
+   10. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   11. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   12. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>
