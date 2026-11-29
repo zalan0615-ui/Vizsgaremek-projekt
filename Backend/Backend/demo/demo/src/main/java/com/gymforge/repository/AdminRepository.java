@@ -1,6 +1,7 @@
 package com.gymforge.repository;
 
 import com.gymforge.model.Admin;
+import com.gymforge.model.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.ParameterMode;
 import jakarta.persistence.StoredProcedureQuery;
@@ -92,6 +93,16 @@ public class AdminRepository {
 
         query.execute();
     }
-}
 
+
+    public Optional<Admin> GetAdminByEmailorUsername(String answear) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("GetAdminByEmailorUsername", Admin.class);
+
+        query.registerStoredProcedureParameter(1, String.class, ParameterMode.IN);
+        query.setParameter(1, answear);
+
+        List<Admin> result = query.getResultList();
+        return result.stream().findFirst();
+    }
+}
 //---------------------------------------------------------------------------------------------------------//
