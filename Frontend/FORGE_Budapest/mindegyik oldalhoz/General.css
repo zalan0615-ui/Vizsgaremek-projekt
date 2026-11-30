@@ -925,3 +925,76 @@ body .btn:focus-visible { outline:2px solid var(--lime); outline-offset:2px; box
 
 .forge-modal .modal-body p { color:#aaa; line-height:1.65; margin-bottom:16px; }
 .forge-modal .modal-body strong { color:#fff; }
+
+
+/* ----------------------------------------------------------
+   BEJELENTKEZETT FELHASZNÁLÓ - PROFILKÉP
+---------------------------------------------------------- */
+
+.forge-profile-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.forge-profile-image {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--lime);
+    object-fit: cover;
+    background: #222222;
+}
+
+.forge-profile-name {
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   PROFILKÉP - MOBILOS NÉZET
+---------------------------------------------------------- */
+
+@media (max-width: 576px) {
+    .forge-profile-image {
+        width: 32px;
+        height: 32px;
+    }
+
+    .forge-profile-name {
+        display: none;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   BEJELENTKEZETT FELHASZNÁLÓ - KIJELENTKEZÉS
+---------------------------------------------------------- */
+
+.forge-logout {
+    font-size: 10px;
+    padding: 8px 12px;
+    min-height: 32px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.forge-logout:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+/* ----------------------------------------------------------
+   KIJELENTKEZÉS - MOBILOS NÉZET
+---------------------------------------------------------- */
+
+@media (max-width: 576px) {
+    .forge-logout {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+}

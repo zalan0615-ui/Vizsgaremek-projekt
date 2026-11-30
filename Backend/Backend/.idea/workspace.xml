@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="20d136d1-34e6-48c7-a5cb-14d8046ec2ba" name="Changes" comment="" />
+    <list default="true" id="20d136d1-34e6-48c7-a5cb-14d8046ec2ba" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/Bejelentkezés/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/Bejelentkezés/script.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/Regisztráció/script.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/Regisztráció/script.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/General.css" beforeDir="false" afterPath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/General.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/login.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/mindegyikhez.js" beforeDir="false" afterPath="$PROJECT_DIR$/../../Frontend/FORGE_Budapest/mindegyik oldalhoz/mindegyikhez.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -37,10 +43,10 @@
     "Spring Boot.Application.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "Database",
+    "git-widget-placeholder": "Frontend",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Varga Zalán/Documents/Vizsgaremek/Vizsgaremek-projekt/Backend/Backend",
+    "last_opened_file_path": "C:/Users/grain/Documents/Vizsgaremek/Vizsgaremek-projekt/Backend/Backend",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
