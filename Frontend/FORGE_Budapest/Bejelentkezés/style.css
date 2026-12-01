@@ -245,3 +245,24 @@
 /* Bootstrap-kétoszlopos űrlapelrendezés a Figma alapján. */
 .auth-panel.row { align-items:stretch; }
 .auth-panel.row .auth-form-column { display:flex; align-items:center; justify-content:center; }
+
+#googleBej{
+    width: 510px;
+    background-color: white;
+    color: black;
+    text-align: center;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+    display: flex;   
+    margin-bottom: 20px;
+}
+
+#googleBej:hover{
+    background-color: #d7d5d5;
+    cursor: pointer;
+}
+
+#googleBej:active{
+    background-color: #9e9e9e;
+}
