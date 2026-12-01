@@ -1,3 +1,12 @@
+
+/* ============================================================
+   EDZŐINK OLDAL - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. EDZŐINK OLDAL CÍMSORA
+---------------------------------------------------------- */
+
 .trainers-page .page-heading {
     padding-top:48px;
     padding-bottom:35px
@@ -5,6 +14,11 @@
 .trainers-page h1 {
     font-size:clamp(58px,6.6vw,98px)
 }
+
+/* ----------------------------------------------------------
+   2. EDZŐKÁRTYÁK ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .trainer-grid {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
@@ -17,6 +31,11 @@
     overflow:hidden;
     min-width:0
 }
+
+/* ----------------------------------------------------------
+   3. EDZŐK KÉPEINEK MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .trainer-picture {
     height:235px;
     background:radial-gradient(ellipse at 45% 32%,#252b1c,#111 62%,#080808);
@@ -28,6 +47,11 @@
 .trainer-card:nth-child(3) .trainer-picture {
     background:radial-gradient(ellipse at 55% 26%,#20231a,#101010 62%,#070707)
 }
+
+/* ----------------------------------------------------------
+   4. EDZŐKÁRTYÁK TARTALMA
+---------------------------------------------------------- */
+
 .trainer-card-body {
     padding:18px 19px
 }
@@ -46,6 +70,11 @@
     font-size:12px;
     margin-top:10px
 }
+
+/* ----------------------------------------------------------
+   5. EDZŐKÁRTYÁK ALSÓ RÉSZE ÉS GOMBOK
+---------------------------------------------------------- */
+
 .trainer-bottom {
     display:flex;
     align-items:center;
@@ -64,6 +93,11 @@
     min-height:32px;
     padding:8px 12px
 }
+
+/* ----------------------------------------------------------
+   6. RESZPONZÍV NÉZET - 720PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:720px) {
     .trainer-grid {
         grid-template-columns:1fr
@@ -79,11 +113,19 @@
     }
 }
 
+/* ----------------------------------------------------------
+   7. BOOTSTRAP EDZŐKÁRTYÁK
+---------------------------------------------------------- */
+
 /* Bootstrap grid: a méretet a .col-* oszlopok adják. */
 .trainer-grid.row { margin-top:0; }
 .trainer-grid .trainer-card { display:flex; flex-direction:column; }
 .trainer-grid .trainer-card-body { display:flex; flex:1; flex-direction:column; }
 .trainer-grid .trainer-bottom { margin-top:auto; }
+
+/* ----------------------------------------------------------
+   8. EDZŐI ADATOK A MODÁLIS ABLAKBAN
+---------------------------------------------------------- */
 
 /* A Bootstrap modális ablakban megjelenő edzői elérhetőségek. */
 .coach-contact-details { border-top:1px solid #292929; padding-top:17px; }

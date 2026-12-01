@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +17,27 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="classes">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. FOGLALKOZÁSOK OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container classes-page">
+
+<!-- ----------------------------------------------------------
+   4. FOGLALKOZÁSOK OLDAL CÍMSORA
+---------------------------------------------------------- -->
+
     <section class="page-heading mb-2">
      <a class="back-link" href="../Edzések/Workout.html">
       ← Vissza
@@ -30,6 +52,11 @@
       Válassz a foglalkozások közül – kattints, utána jelenjen meg a részletes kártya.
      </p>
     </section>
+
+<!-- ----------------------------------------------------------
+   5. FOGLALKOZÁSOK FŐ TARTALMI RÉSZE
+---------------------------------------------------------- -->
+
     <section class="classes-outer surface">
      <h3>
       Elérhető foglalkozások
@@ -37,7 +64,17 @@
      <p>
       Keress könnyed edzés, és pörgős mozgás közül – segítünk megtalálni a helyes ritmust.
      </p>
+
+<!-- ----------------------------------------------------------
+   6. FOGLALKOZÁSKÁRTYÁK ELRENDEZÉSE
+---------------------------------------------------------- -->
+
      <div class="classes-grid row g-3" id="class-list">
+
+<!-- ----------------------------------------------------------
+   7. GERINCTORNA
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-1">
         <h3>
@@ -60,6 +97,11 @@
         </div>
        </article>
       </div>
+
+<!-- ----------------------------------------------------------
+   8. JÓGA
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-2">
         <h3>
@@ -82,6 +124,11 @@
         </div>
        </article>
       </div>
+
+<!-- ----------------------------------------------------------
+   9. NŐI KONDI
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-3">
         <h3>
@@ -104,6 +151,11 @@
         </div>
        </article>
       </div>
+
+<!-- ----------------------------------------------------------
+   10. CROSS TRAINING
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-4">
         <h3>
@@ -126,6 +178,11 @@
         </div>
        </article>
       </div>
+
+<!-- ----------------------------------------------------------
+   11. LATIN FITNESS
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-5">
         <h3>
@@ -148,6 +205,11 @@
         </div>
        </article>
       </div>
+
+<!-- ----------------------------------------------------------
+   12. ALAKFORMÁLÓ
+---------------------------------------------------------- -->
+
       <div class="col-12 col-md-6 col-xl-4">
        <article class="class-item h-100 lesson-color-6">
         <h3>
@@ -170,20 +232,43 @@
         </div>
        </article>
       </div>
+
      </div>
+
+<!-- ----------------------------------------------------------
+   13. FOGLALKOZÁSOK ALSÓ RÉSZE
+---------------------------------------------------------- -->
+
      <div class="class-bottom">
      </div>
     </section>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   14. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   15. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   16. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   17. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>

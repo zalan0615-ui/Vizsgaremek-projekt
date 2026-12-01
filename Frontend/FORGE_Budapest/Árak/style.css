@@ -1,3 +1,12 @@
+
+/* ============================================================
+   ÁRAK OLDAL - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. ÁRAK OLDAL CÍMSORA
+---------------------------------------------------------- */
+
 .prices-page .page-heading {
     padding-top:66px;
     padding-bottom:39px
@@ -5,6 +14,11 @@
 .prices-page h1 {
     font-size:clamp(61px,6.8vw,104px)
 }
+
+/* ----------------------------------------------------------
+   2. BÉRLETKÁRTYÁK ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .price-cards {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
@@ -20,6 +34,10 @@
     flex-direction:column
 }
 
+/* ----------------------------------------------------------
+   3. BÉRLETEK NEVE ÉS ÁRA
+---------------------------------------------------------- */
+
 .price-card h3 {
     font-size:27px;
     font-family:'Barlow Condensed',Impact,sans-serif;
@@ -33,6 +51,11 @@
     line-height:1;
     margin:7px 0 18px
 }
+
+/* ----------------------------------------------------------
+   4. BÉRLETEK LEÍRÁSA ÉS TULAJDONSÁGAI
+---------------------------------------------------------- */
+
 .price-card>p {
     font-size:12px;
     color:#999;
@@ -48,6 +71,11 @@
     content:'• ';
     color:var(--lime)
 }
+
+/* ----------------------------------------------------------
+   5. BÉRLETVÁSÁRLÁS GOMBOK
+---------------------------------------------------------- */
+
 .price-buy {
     margin-top:auto;
     padding-top:16px;
@@ -57,6 +85,11 @@
     min-width:132px;
     padding:8px 13px
 }
+
+/* ----------------------------------------------------------
+   6. RESZPONZÍV NÉZET - 800PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:800px) {
     .price-cards {
         gap:12px
@@ -68,6 +101,11 @@
         font-size:33px
     }
 }
+
+/* ----------------------------------------------------------
+   7. RESZPONZÍV NÉZET - 640PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:640px) {
     .prices-page .page-heading {
         padding-top:30px
@@ -82,6 +120,10 @@
         min-height:0
     }
 }
+
+/* ----------------------------------------------------------
+   8. BOOTSTRAP BÉRLETKÁRTYÁK
+---------------------------------------------------------- */
 
 /* Bootstrap rácsban egymás alá törő bérletkártyák. */
 .price-cards.row { margin-top:0; }

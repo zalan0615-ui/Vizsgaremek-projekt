@@ -1,3 +1,12 @@
+
+/* ============================================================
+   KAPCSOLAT OLDAL - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. KAPCSOLAT OLDAL CÍMSORA
+---------------------------------------------------------- */
+
 .contact-page .page-heading {
     padding-top:53px;
     padding-bottom:31px
@@ -5,11 +14,21 @@
 .contact-page h1 {
     font-size:clamp(53px,6.2vw,90px)
 }
+
+/* ----------------------------------------------------------
+   2. KAPCSOLAT OLDAL OSZLOPAI
+---------------------------------------------------------- */
+
 .contact-columns {
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:28px
 }
+
+/* ----------------------------------------------------------
+   3. KAPCSOLATFELVÉTELI KÁRTYÁK
+---------------------------------------------------------- */
+
 .contact-card {
     border-radius:17px;
     border:1px solid #292929;
@@ -24,6 +43,11 @@
     letter-spacing:0;
     margin-bottom:28px
 }
+
+/* ----------------------------------------------------------
+   4. KAPCSOLATFELVÉTELI ŰRLAP
+---------------------------------------------------------- */
+
 .contact-card .field {
     margin-bottom:12px
 }
@@ -40,6 +64,11 @@
     width:1px;
     overflow:hidden
 }
+
+/* ----------------------------------------------------------
+   5. ELÉRHETŐSÉGEK MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .contact-details {
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -60,6 +89,11 @@
 .contact-details p small {
     color:#999
 }
+
+/* ----------------------------------------------------------
+   6. TÉRKÉP MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .map-placeholder {
     display:grid;
     place-items:center;
@@ -72,9 +106,19 @@
     grid-column:2;
     grid-row:2/4
 }
+
+/* ----------------------------------------------------------
+   7. ŰRLAP EREDMÉNYÉNEK MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .contact-card #contact-result {
     margin-top:12px
 }
+
+/* ----------------------------------------------------------
+   8. RESZPONZÍV NÉZET - 760PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:760px) {
     .contact-columns {
         grid-template-columns:1fr
@@ -90,9 +134,17 @@
     }
 }
 
+/* ----------------------------------------------------------
+   9. BOOTSTRAP KAPCSOLATFELVÉTELI OSZLOPOK
+---------------------------------------------------------- */
+
 /* A kapcsolatfelvételi oszlopokat a Bootstrap rácsa tördeli. */
 .contact-columns.row { margin-top:0; }
 .contact-columns .contact-card { min-height:100%; }
+
+/* ----------------------------------------------------------
+   10. SIKERES ÜZENETKÜLDÉS MODÁLIS ABLAKA
+---------------------------------------------------------- */
 
 /* Az űrlap elküldése utáni Bootstrap modális ablak. */
 .contact-success .success-icon {

@@ -1,5 +1,12 @@
+<!-- ============================================================
+     ADMINPANEL - FORGE BUDAPEST
+============================================================ -->
 <!doctype html>
 <html lang="hu">
+
+ <!-- ----------------------------------------------------------
+      1. OLDAL FEJLÉCE - META ADATOK ÉS CSS
+ ---------------------------------------------------------- -->
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +18,23 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
+ <!-- ----------------------------------------------------------
+      2. ADMINPANEL OLDAL ÉS KÖZÖS NAVBAR
+ ---------------------------------------------------------- -->
  <body class="admin-body" data-bs-theme="dark" data-page="admin">
   <header id="site-header">
   </header>
+
+ <!-- ----------------------------------------------------------
+      3. ADMINPANEL FŐ TARTALMI ELRENDEZÉSE
+ ---------------------------------------------------------- -->
   <main class="admin-main">
    <div class="container admin-app">
+
+ <!-- ----------------------------------------------------------
+      4. OLDALSÓ ADMIN MENÜ
+ ---------------------------------------------------------- -->
     <aside class="admin-sidebar">
      <span class="eyebrow">
       ADMIN MENÜ
@@ -34,6 +53,10 @@
        Órák és foglalások
       </button>
      </nav>
+
+ <!-- ----------------------------------------------------------
+      5. OLDALSÓ ADATBÁZIS INFORMÁCIÓK
+ ---------------------------------------------------------- -->
      <div class="admin-side-info">
       <h4>
        Adatbázis háttér
@@ -46,6 +69,10 @@
        classes / bookings
       </p>
      </div>
+
+ <!-- ----------------------------------------------------------
+      6. ADMIN FIÓK ÉS KIJELENTKEZÉS
+ ---------------------------------------------------------- -->
      <div class="admin-side-bottom">
       <span>
        Admin
@@ -55,7 +82,15 @@
       </button>
      </div>
     </aside>
+
+ <!-- ----------------------------------------------------------
+      7. ADMIN TARTALMI PANELEK
+ ---------------------------------------------------------- -->
     <div class="admin-content">
+
+ <!-- ----------------------------------------------------------
+      8. DASHBOARD KEZDŐPANEL
+ ---------------------------------------------------------- -->
      <section class="admin-pane" id="panel-dashboard">
       <div class="admin-intro">
        <span class="eyebrow">
@@ -68,6 +103,10 @@
         Csak a három legfontosabb adminisztrációs terület maradt a bal oldali menüben.
        </p>
       </div>
+
+ <!-- ----------------------------------------------------------
+      9. DASHBOARD STATISZTIKÁK
+ ---------------------------------------------------------- -->
       <div class="admin-stats row g-3">
        <div class="col-12 col-md-4">
         <div class="admin-stat h-100">
@@ -109,6 +148,10 @@
         </div>
        </div>
       </div>
+
+ <!-- ----------------------------------------------------------
+      10. DASHBOARD - ADMIN TERÜLETEK
+ ---------------------------------------------------------- -->
       <div class="admin-dashboard-card surface">
        <h3>
         A három fő admin terület
@@ -174,6 +217,10 @@
        </div>
       </div>
      </section>
+
+ <!-- ----------------------------------------------------------
+      11. FELHASZNÁLÓK KEZELÉSE
+ ---------------------------------------------------------- -->
      <section class="admin-pane hide" id="panel-users">
       <div class="admin-intro">
        <span class="eyebrow">
@@ -186,6 +233,10 @@
         Felhasználói fiókok, státuszok és alapadatok kezelése.
        </p>
       </div>
+
+ <!-- ----------------------------------------------------------
+      12. FELHASZNÁLÓK - KERESÉS ÉS SZŰRÉS
+ ---------------------------------------------------------- -->
       <div class="admin-panel-body surface">
        <h3>
         Keresés és szűrés
@@ -208,6 +259,10 @@
         </button>
        </div>
       </div>
+
+ <!-- ----------------------------------------------------------
+      13. FELHASZNÁLÓK - TÁBLÁZAT
+ ---------------------------------------------------------- -->
       <div class="admin-panel-body surface">
        <h3>
         Felhasználói lista
@@ -242,6 +297,10 @@
        </div>
       </div>
      </section>
+
+ <!-- ----------------------------------------------------------
+      14. BÉRLETEK ÉS FIZETÉSEK KEZELÉSE
+ ---------------------------------------------------------- -->
      <section class="admin-pane hide" id="panel-passes">
       <div class="admin-intro">
        <span class="eyebrow">
@@ -289,6 +348,10 @@
         </small>
        </div>
       </div>
+
+ <!-- ----------------------------------------------------------
+      15. BÉRLETEK ÉS FIZETÉSEK TÁBLÁZATA
+ ---------------------------------------------------------- -->
       <div class="admin-panel-body surface">
        <h3>
         Bérletek és fizetési állapotok
@@ -326,6 +389,10 @@
        </div>
       </div>
      </section>
+
+ <!-- ----------------------------------------------------------
+      16. ÓRÁK ÉS FOGLALÁSOK KEZELÉSE
+ ---------------------------------------------------------- -->
      <section class="admin-pane hide" id="panel-lessons">
       <div class="admin-intro">
        <span class="eyebrow">
@@ -338,6 +405,10 @@
         Csoportos foglalkozások, időpontok és felhasználói jelentkezések kezelése.
        </p>
       </div>
+
+ <!-- ----------------------------------------------------------
+      17. ÚJ FOGLALKOZÁS LÉTREHOZÁSA
+ ---------------------------------------------------------- -->
       <div class="admin-panel-body surface">
        <h3>
         Óra létrehozása
@@ -355,6 +426,10 @@
         </button>
        </form>
       </div>
+
+ <!-- ----------------------------------------------------------
+      18. CSOPORTOS ÓRÁK ÉS FOGLALÁSOK LISTÁJA
+ ---------------------------------------------------------- -->
       <div class="admin-class-columns">
        <div class="admin-panel-body surface">
         <h3>
@@ -399,6 +474,10 @@
    </div>
   </main>
   
+
+ <!-- ----------------------------------------------------------
+      19. JAVASCRIPT FÁJLOK BETÖLTÉSE
+ ---------------------------------------------------------- -->
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 

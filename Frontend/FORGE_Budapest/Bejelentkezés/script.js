@@ -101,17 +101,60 @@ if (loginForm && emailInput && passwordInput && loginMessage) {
             console.log("[LOGIN] Token érkezett:", !!result?.token);
 
             /* ----------------------------------------------------------
-               7. MUNKAMENET MENTÉSE
+               7. JWT TOKEN ÉS BEJELENTKEZÉSI ÁLLAPOT ELLENŐRZÉSE
+            ---------------------------------------------------------- */
+
+            if (!result?.token) {
+                console.error("[LOGIN] Nem érkezett JWT token!");
+                throw new Error("A backend nem küldött JWT tokent.");
+            }
+
+            if (!FORGE.auth) {
+                console.error("[LOGIN] A FORGE.auth nem található!");
+                throw new Error("A bejelentkezési állapotkezelés nem érhető el.");
+            }
+
+            const loginState = FORGE.auth.refreshLogin();
+
+            console.log("[LOGIN] Bejelentkezési állapot:", loginState.heIsLogin);
+            console.log("[LOGIN] Aktuális felhasználó:", loginState.user);
+
+            if (!loginState.heIsLogin) {
+                console.error("[LOGIN] A bejelentkezési állapot false!");
+                throw new Error("Nem sikerült menteni a bejelentkezési állapotot.");
+            }
+
+            if (!loginState.user) {
+                console.error("[LOGIN] Nem található a felhasználó!");
+                throw new Error("Nem sikerült betölteni a felhasználó adatait.");
+            }
+
+            /* ----------------------------------------------------------
+               8. MUNKAMENET MENTÉSE
             ---------------------------------------------------------- */
 
             FORGE.store.set("session", {
-                name: identifier
+                name: loginState.user.name
             });
 
             console.log("[LOGIN] Frontend munkamenet mentve.");
+            console.log("[LOGIN] Bejelentkezett felhasználó:", loginState.user.name);
+            console.log("[LOGIN] Felhasználó ID:", loginState.user.id);
 
             /* ----------------------------------------------------------
-               8. ÁTIRÁNYÍTÁS
+               9. PROFILKÉP FRISSÍTÉSE
+            ---------------------------------------------------------- */
+
+            FORGE.auth.refreshLogin();
+
+            console.log("[LOGIN] Profilkép frissítve.");
+
+            if (!loginState.user.image) {
+                console.log("[LOGIN] Nincs saját profilkép, alapértelmezett kép használata.");
+            }
+
+            /* ----------------------------------------------------------
+               10. SIKERES BEJELENTKEZÉS ÉS ÁTIRÁNYÍTÁS
             ---------------------------------------------------------- */
 
             FORGE.notify("Sikeres bejelentkezés!");
@@ -123,7 +166,7 @@ if (loginForm && emailInput && passwordInput && loginMessage) {
         } catch (error) {
 
             /* ----------------------------------------------------------
-               9. HIBA MEGJELENÍTÉSE
+               11. HIBA MEGJELENÍTÉSE
             ---------------------------------------------------------- */
 
             console.error("[LOGIN] BEJELENTKEZÉSI HIBA:", error);

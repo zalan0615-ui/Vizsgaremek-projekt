@@ -1,3 +1,12 @@
+
+/* ============================================================
+   KEZDŐLAP - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. KEZDŐLAP FŐ ELRENDEZÉSE ÉS HÁTTERE
+---------------------------------------------------------- */
+
 .home-stage {
     flex:1;
     min-height:670px;
@@ -12,6 +21,11 @@
     grid-template-columns:51% 49%;
     align-items:center
 }
+
+/* ----------------------------------------------------------
+   2. KEZDŐLAP SZÖVEGES RÉSZE
+---------------------------------------------------------- */
+
 .home-text {
     position:relative;
     z-index:2;
@@ -31,12 +45,22 @@
     margin-bottom:28px;
     line-height:1.6
 }
+
+/* ----------------------------------------------------------
+   3. KEZDŐLAP GOMBJAI
+---------------------------------------------------------- */
+
 .home-text .btn {
     min-width:190px
 }
 .home-text .btn-outline {
     min-width:185px
 }
+
+/* ----------------------------------------------------------
+   4. HELYSZÍN MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .place-pin {
     color:var(--lime);
     font-size:14px
@@ -48,6 +72,11 @@
     letter-spacing:.03em;
     margin-left:6px
 }
+
+/* ----------------------------------------------------------
+   5. KEZDŐLAP HÁTTÉRKÉPE
+---------------------------------------------------------- */
+
 .home-photo {
     min-height:595px;
     align-self:stretch;
@@ -58,6 +87,11 @@
     border-left:1px solid #141414;
     mask-image:linear-gradient(90deg,transparent,#000 23%)
 }
+
+/* ----------------------------------------------------------
+   6. STATISZTIKAI KÁRTYA ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .home-metrics {
     position:absolute;
     right:0;
@@ -74,6 +108,11 @@
     z-index:3;
     box-shadow:0 -5px 35px #0008
 }
+
+/* ----------------------------------------------------------
+   7. STATISZTIKAI KÁRTYA TARTALMA
+---------------------------------------------------------- */
+
 .home-metrics>div {
     display:flex;
     align-items:center;
@@ -95,9 +134,19 @@
     color:var(--lime);
     font-size:29px
 }
+
+/* ----------------------------------------------------------
+   8. KEZDŐLAP ÉS LÁBLÉC TÁVOLSÁGA
+---------------------------------------------------------- */
+
 .home-stage+.site-footer,.site-footer {
     margin-top:0
 }
+
+/* ----------------------------------------------------------
+   9. RESZPONZÍV NÉZET - 920PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:920px) {
     .home-grid {
         grid-template-columns:1fr
@@ -118,6 +167,11 @@
         max-width:680px
     }
 }
+
+/* ----------------------------------------------------------
+   10. RESZPONZÍV NÉZET - 550PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:550px) {
     .home-stage,.home-grid {
         min-height:650px
@@ -142,6 +196,9 @@
     }
 }
 
+/* ----------------------------------------------------------
+   11. STATISZTIKAI ÉRTÉKEK MEGJELENÍTÉSE
+---------------------------------------------------------- */
 
 .home-metrics .metric-value {
     display: block;
@@ -165,9 +222,12 @@
     letter-spacing: 0.5px;
 }
 
+/* ----------------------------------------------------------
+   12. STATISZTIKAI ÉRTÉKEK MOBILOS NÉZETBEN
+---------------------------------------------------------- */
+
 @media (max-width: 576px) {
     .home-metrics .metric-value {
         font-size: 23px;
     }
 }
-
