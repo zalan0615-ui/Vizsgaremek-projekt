@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,12 +17,28 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="adminLogin">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. ADMIN BEJELENTKEZÉS FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container auth-frame admin-auth-page">
     <section class="auth-panel auth-login row g-4">
+
+<!-- ----------------------------------------------------------
+   4. BAL OLDALI BEMUTATKOZÓ RÉSZ
+---------------------------------------------------------- -->
+
      <div class="auth-lead col-12 col-lg-6">
       <a class="back-link" href="../Bejelentkezés/Login.html">
        ← Vissza
@@ -34,6 +56,11 @@
       <p>
        Felhasználók, bérletek, órák és foglalások egyetlen adminisztrációs felületen.
       </p>
+
+<!-- ----------------------------------------------------------
+   5. ADMIN FELÜLET FUNKCIÓINAK BEMUTATÁSA
+---------------------------------------------------------- -->
+
       <div class="auth-benefits">
        <div>
         <b>
@@ -76,6 +103,11 @@
        </div>
       </div>
      </div>
+
+<!-- ----------------------------------------------------------
+   6. JOBB OLDALI BEJELENTKEZÉSI ŰRLAP
+---------------------------------------------------------- -->
+
      <div class="auth-form-column col-12 col-lg-6">
       <form class="auth-box" id="admin-login">
        <span class="eyebrow">
@@ -89,12 +121,22 @@
        <p>
         Jelentkezz be a kezelőfelületre
        </p>
+
+<!-- ----------------------------------------------------------
+   7. FELHASZNÁLÓNÉV MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="admin-name">
          FELHASZNÁLÓNÉV
         </label>
         <input autocomplete="username" class="form-control" id="admin-name" placeholder="admin" required=""/>
        </div>
+
+<!-- ----------------------------------------------------------
+   8. JELSZÓ MEGADÁSA ÉS MEGJELENÍTÉSE
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="admin-password">
          JELSZÓ
@@ -106,17 +148,32 @@
          </button>
         </div>
        </div>
+
+<!-- ----------------------------------------------------------
+   9. BEJELENTKEZÉS GOMB ÉS HIBAÜZENET
+---------------------------------------------------------- -->
+
        <button class="btn auth-submit" type="submit">
         BELÉPÉS
        </button>
        <p class="form-error" id="admin-error" role="status">
        </p>
+
+<!-- ----------------------------------------------------------
+   10. DEMÓ BEJELENTKEZÉSI ADATOK
+---------------------------------------------------------- -->
+
        <div class="demo-hint">
         Demó belépés:
         <b>
          admin / forge123
         </b>
        </div>
+
+<!-- ----------------------------------------------------------
+   11. VISSZALÉPÉS A TAGI BEJELENTKEZÉSHEZ
+---------------------------------------------------------- -->
+
        <div class="auth-sep">
         VAGY
        </div>
@@ -130,13 +187,24 @@
     </section>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   12. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
+
+<!-- ----------------------------------------------------------
+   13. JAVASCRIPT FÁJLOK BETÖLTÉSE
+---------------------------------------------------------- -->
+
   <script src="../assets/bootstrap/bootstrap.bundle.min.js">
   </script>
   <script src="../mindegyik oldalhoz/mindegyikhez.js">
   </script>
   <script src="script.js">
   </script>
+
  </body>
 </html>

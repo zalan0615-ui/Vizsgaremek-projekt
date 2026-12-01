@@ -701,3 +701,266 @@ window.ForgeUI = {
 
 };
 
+
+/* ----------------------------------------------------------
+   BEJELENTKEZÉSI ÁLLAPOT ÉS FELHASZNÁLÓ ÉRZÉKELÉSE
+---------------------------------------------------------- */
+
+(function () {
+
+    const DEFAULT_PROFILE_IMAGE = "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 100 100">
+                <rect width="100" height="100"
+                      rx="50" fill="#222222"/>
+                <circle cx="50" cy="37" r="18"
+                        fill="#cfff00"/>
+                <path d="M17 90c2-20 15-32 33-32s31 12 33 32"
+                      fill="#cfff00"/>
+            </svg>
+        `);
+
+    function getToken() {
+        return sessionStorage.getItem("forge_token");
+    }
+
+    function getTokenData(token) {
+        try {
+            const payload = token.split(".")[1];
+
+            if (!payload) return null;
+
+            const base64 = payload
+                .replace(/-/g, "+")
+                .replace(/_/g, "/");
+
+            return JSON.parse(atob(base64));
+
+        } catch (error) {
+            console.error("[AUTH] Hibás JWT formátum:", error);
+            return null;
+        }
+    }
+
+    function getLoginState() {
+        const token = getToken();
+
+        if (!token) {
+            return {
+                heIsLogin: false,
+                user: null,
+                token: null
+            };
+        }
+
+        const tokenData = getTokenData(token);
+
+        if (!tokenData) {
+            sessionStorage.removeItem("forge_token");
+
+            return {
+                heIsLogin: false,
+                user: null,
+                token: null
+            };
+        }
+
+        if (tokenData.exp && tokenData.exp * 1000 <= Date.now()) {
+            console.warn("[AUTH] A JWT token lejárt.");
+
+            sessionStorage.removeItem("forge_token");
+            sessionStorage.removeItem("forge_user");
+
+            return {
+                heIsLogin: false,
+                user: null,
+                token: null
+            };
+        }
+
+        let savedUser = {};
+
+        try {
+            savedUser = JSON.parse(
+                sessionStorage.getItem("forge_user") || "{}"
+            );
+        } catch {
+            savedUser = {};
+        }
+
+        const user = {
+            id: tokenData.id ?? tokenData.userId ?? savedUser.id ?? null,
+            name: tokenData.username ??
+                  savedUser.name ??
+                  tokenData.email ??
+                  tokenData.sub ??
+                  "Felhasználó",
+            email: tokenData.email ?? savedUser.email ?? null,
+            image: savedUser.image ?? tokenData.image ?? null
+        };
+
+        return {
+            heIsLogin: true,
+            user,
+            token
+        };
+    }
+
+    function saveLogin(token, user = {}) {
+        sessionStorage.setItem("forge_token", token);
+        sessionStorage.setItem("forge_user", JSON.stringify(user));
+
+        refreshLogin();
+
+        console.log("[AUTH] Token elmentve.");
+    }
+
+    function logout() {
+        sessionStorage.removeItem("forge_token");
+        sessionStorage.removeItem("forge_user");
+
+        refreshLogin();
+
+        console.log("[AUTH] Kijelentkezés.");
+    }
+
+   
+/* ----------------------------------------------------------
+   PROFILKÉP ÉS BEJELENTKEZÉSI MENÜ KEZELÉSE
+---------------------------------------------------------- */
+
+function renderProfile(state) {
+
+    const navActions = document.querySelector(".nav-actions");
+
+    if (!navActions) return;
+
+    /* ----------------------------------------------------------
+       1. BELÉPÉS MENÜ ELREJTÉSE
+    ---------------------------------------------------------- */
+
+    const loginMenu = navActions.querySelector(".dropdown");
+
+    if (loginMenu) {
+        loginMenu.style.display = state.heIsLogin ? "none" : "";
+    }
+
+    /* ----------------------------------------------------------
+       2. PROFIL MEGKERESÉSE
+    ---------------------------------------------------------- */
+
+    let profile = document.getElementById("forge-profile");
+
+    if (!state.heIsLogin) {
+        if (profile) profile.remove();
+        return;
+    }
+
+    /* ----------------------------------------------------------
+       3. PROFIL LÉTREHOZÁSA
+    ---------------------------------------------------------- */
+
+    if (!profile) {
+        profile = document.createElement("div");
+        profile.id = "forge-profile";
+        profile.className = "forge-profile-indicator";
+
+        navActions.appendChild(profile);
+    }
+
+    profile.replaceChildren();
+
+    /* ----------------------------------------------------------
+       4. PROFILKÉP
+    ---------------------------------------------------------- */
+
+    const image = document.createElement("img");
+
+    image.className = "forge-profile-image";
+    image.alt = "Profilkép";
+
+    const userImage = state.user.image;
+
+    image.src =
+        typeof userImage === "string" &&
+        /^(https?:\/\/|\/|\.\.?\/)/i.test(userImage)
+            ? userImage
+            : DEFAULT_PROFILE_IMAGE;
+
+    image.onerror = function () {
+        image.onerror = null;
+        image.src = DEFAULT_PROFILE_IMAGE;
+    };
+
+    /* ----------------------------------------------------------
+       5. FELHASZNÁLÓNÉV
+    ---------------------------------------------------------- */
+
+    const name = document.createElement("span");
+
+    name.className = "forge-profile-name";
+    name.textContent = state.user.name;
+
+    /* ----------------------------------------------------------
+       6. KIJELENTKEZÉS GOMB
+    ---------------------------------------------------------- */
+
+    const logoutButton = document.createElement("button");
+
+    logoutButton.type = "button";
+    logoutButton.className = "btn btn-outline forge-logout";
+    logoutButton.textContent = "KIJELENTKEZÉS";
+
+    logoutButton.addEventListener("click", () => {
+
+        console.log("[AUTH] Kijelentkezés indítása.");
+
+        FORGE.auth.logout();
+
+        // Régi demó munkamenet törlése
+        localStorage.removeItem("forge_session");
+
+        console.log("[AUTH] Sikeres frontend kijelentkezés.");
+
+        window.location.href = FORGE.url("home");
+    });
+
+    /* ----------------------------------------------------------
+       7. PROFIL MEGJELENÍTÉSE
+    ---------------------------------------------------------- */
+
+    profile.append(image, name, logoutButton);
+
+    console.log("[AUTH] Profil megjelenítve:", state.user.name);
+}
+
+
+    function refreshLogin() {
+        const state = getLoginState();
+
+        FORGE.auth.heIsLogin = state.heIsLogin;
+        FORGE.auth.user = state.user;
+
+        renderProfile(state);
+
+        console.log("[AUTH] Bejelentkezve:", state.heIsLogin);
+        console.log("[AUTH] Aktuális felhasználó:", state.user);
+
+        return state;
+    }
+
+    FORGE.auth = {
+        heIsLogin: false,
+        user: null,
+        getToken,
+        getLoginState,
+        saveLogin,
+        logout,
+        refreshLogin,
+        defaultImage: DEFAULT_PROFILE_IMAGE
+    };
+
+    refreshLogin();
+
+})();

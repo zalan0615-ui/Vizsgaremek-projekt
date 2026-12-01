@@ -1,3 +1,12 @@
+
+/* ============================================================
+   BEJELENTKEZÉS - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. BEJELENTKEZÉSI OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .auth-frame {
     padding:86px 0 40px
 }
@@ -11,6 +20,11 @@
     border:1px solid #262626;
     min-height:500px
 }
+
+/* ----------------------------------------------------------
+   2. BAL OLDALI BEMUTATKOZÓ RÉSZ
+---------------------------------------------------------- */
+
 .auth-lead {
     border-radius:15px;
     background:linear-gradient(145deg,#171717,#090909);
@@ -33,6 +47,11 @@
     max-width:345px;
     line-height:1.6
 }
+
+/* ----------------------------------------------------------
+   3. BEJELENTKEZÉSI ELŐNYÖK
+---------------------------------------------------------- */
+
 .auth-benefits {
     margin-top:28px;
     padding-top:16px;
@@ -61,6 +80,11 @@
     font-size:11px;
     color:#888
 }
+
+/* ----------------------------------------------------------
+   4. BEJELENTKEZÉSI ŰRLAP ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .auth-form-column {
     display:flex;
     align-items:center
@@ -86,6 +110,11 @@
 .auth-box .field {
     margin-bottom:22px
 }
+
+/* ----------------------------------------------------------
+   5. JELSZÓMEZŐ ÉS MEGJELENÍTÉS GOMB
+---------------------------------------------------------- */
+
 .password-wrap {
     position:relative
 }
@@ -106,6 +135,11 @@
 .show-password:hover {
     color:var(--lime)
 }
+
+/* ----------------------------------------------------------
+   6. BEJELENTKEZÉSI BEÁLLÍTÁSOK
+---------------------------------------------------------- */
+
 .auth-check {
     display:flex;
     justify-content:space-between;
@@ -122,6 +156,11 @@
     font-size:12px;
     min-height:43px
 }
+
+/* ----------------------------------------------------------
+   7. ELVÁLASZTÓ ÉS REGISZTRÁCIÓS LINKEK
+---------------------------------------------------------- */
+
 .auth-sep {
     display:flex;
     gap:15px;
@@ -162,6 +201,11 @@
 .auth-box .form-error {
     margin-top:9px
 }
+
+/* ----------------------------------------------------------
+   8. RESZPONZÍV NÉZET - 820PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:820px) {
     .auth-frame {
         padding:32px 0
@@ -174,6 +218,11 @@
         padding:25px
     }
 }
+
+/* ----------------------------------------------------------
+   9. RESZPONZÍV NÉZET - 650PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:650px) {
     .auth-panel {
         grid-template-columns:1fr
@@ -188,6 +237,11 @@
         padding:27px 20px
     }
 }
+
+/* ----------------------------------------------------------
+   10. ADMIN BEJELENTKEZÉSI OLDAL
+---------------------------------------------------------- */
+
 .admin-auth-page .auth-box> .eyebrow {
     text-align:center
 }
@@ -206,6 +260,10 @@
 .admin-auth-page .auth-register {
     justify-content:center
 }
+
+/* ----------------------------------------------------------
+   11. BOOTSTRAP ŰRLAPKOMPONENSEK
+---------------------------------------------------------- */
 
 /* Bootstrap űrlapkomponensek, FORGE színvilággal. */
 .auth-panel.row { align-items:stretch; }

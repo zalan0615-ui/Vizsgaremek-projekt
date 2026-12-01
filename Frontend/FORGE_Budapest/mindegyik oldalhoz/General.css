@@ -1,4 +1,16 @@
+/* ============================================================
+   KÖZÖS STÍLUSOK - FORGE BUDAPEST (GENERAL.CSS)
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. BETŰTÍPUSOK BETÖLTÉSE
+---------------------------------------------------------- */
+
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+/* ----------------------------------------------------------
+   2. SZÍNEK ÉS KÖZÖS VÁLTOZÓK
+---------------------------------------------------------- */
+
 :root {
     --black:#050505;
     --graphite:#0f0f0f;
@@ -13,6 +25,10 @@
     --green:#4c8d39;
     --orange:#bf4e08
 }
+/* ----------------------------------------------------------
+   3. ALAPBEÁLLÍTÁSOK
+---------------------------------------------------------- */
+
 * {
     box-sizing:border-box
 }
@@ -50,6 +66,10 @@ button:disabled {
 img {
     max-width:100%
 }
+/* ----------------------------------------------------------
+   4. CÍMSOROK ÉS SZÖVEGEK
+---------------------------------------------------------- */
+
 h1,h2,h3,h4,p {
     margin:0
 }
@@ -72,6 +92,10 @@ h3 {
 p {
     line-height:1.57
 }
+/* ----------------------------------------------------------
+   5. SZÖVEGSZÍNEK ÉS KONTÉNER
+---------------------------------------------------------- */
+
 .lime {
     color:var(--lime)
 }
@@ -82,6 +106,10 @@ p {
     width:min(1280px,calc(100% - 92px));
     margin:0 auto
 }
+/* ----------------------------------------------------------
+   6. KISEBB CÍMKÉK ÉS BEVEZETŐ SZÖVEGEK
+---------------------------------------------------------- */
+
 .eyebrow,.tag {
     color:var(--lime);
     font-size:11px;
@@ -103,6 +131,10 @@ p {
     line-height:1.5;
     max-width:620px
 }
+/* ----------------------------------------------------------
+   7. OLDALAK CÍMSORA ÉS VISSZA GOMB
+---------------------------------------------------------- */
+
 .page-main {
     width:100%;
     display:flex;
@@ -134,6 +166,10 @@ p {
 .back-link+.eyebrow {
     margin-top:7px
 }
+/* ----------------------------------------------------------
+   8. KÁRTYÁK ÉS RÁCSOS ELRENDEZÉSEK
+---------------------------------------------------------- */
+
 .surface,.card {
     background:linear-gradient(135deg,#181818 0%,#0c0c0c 80%);
     border:1px solid var(--stroke);
@@ -155,6 +191,10 @@ p {
 .grid-4 {
     grid-template-columns:repeat(4,minmax(0,1fr))
 }
+/* ----------------------------------------------------------
+   9. GOMBOK ÉS GOMBSOROK
+---------------------------------------------------------- */
+
 .btn {
     border-radius:4px;
     background:var(--lime);
@@ -200,6 +240,10 @@ p {
     flex-wrap:wrap;
     gap:12px
 }
+/* ----------------------------------------------------------
+   10. SEGÉDOSZTÁLYOK
+---------------------------------------------------------- */
+
 .hide {
     display:none!important
 }
@@ -209,6 +253,10 @@ p {
     text-transform:uppercase;
     color:#8b8b8b
 }
+/* ----------------------------------------------------------
+   11. ŰRLAPMEZŐK ÉS BEVITELI ELEMEK
+---------------------------------------------------------- */
+
 .field {
     margin-bottom:20px;
     display:flex;
@@ -244,6 +292,10 @@ p {
 .field select option {
     background:#141414
 }
+/* ----------------------------------------------------------
+   12. JELÖLŐNÉGYZETEK ÉS ŰRLAPÜZENETEK
+---------------------------------------------------------- */
+
 .checkbox-row {
     display:flex;
     align-items:center;
@@ -263,6 +315,10 @@ p {
     color:var(--lime);
     font-size:12px
 }
+/* ----------------------------------------------------------
+   13. ÜRES ÁLLAPOTOK ÉS KISEBB JELÖLÉSEK
+---------------------------------------------------------- */
+
 .empty-state {
     padding:38px;
     text-align:center;
@@ -277,6 +333,10 @@ p {
     border-radius:50%;
     background:var(--lime)
 }
+/* ----------------------------------------------------------
+   14. TARTALMI FELOSZTÁS ÉS FÜLEK
+---------------------------------------------------------- */
+
 .split {
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -304,6 +364,10 @@ p {
     color:#050505;
     background:var(--lime)
 }
+/* ----------------------------------------------------------
+   15. NAVBAR - FEJLÉC ÉS MENÜ
+---------------------------------------------------------- */
+
 /* Public top bar: mirror Figma layout */
 .site-header {
     height:88px;
@@ -429,6 +493,10 @@ p {
 .mobile-shortcuts {
     display:none
 }
+/* ----------------------------------------------------------
+   16. LÁBLÉC
+---------------------------------------------------------- */
+
 /* Compact footer: no extra upper band */
 .site-footer {
     background:#080808;
@@ -510,6 +578,10 @@ p {
     margin-top:4px;
     white-space:nowrap
 }
+/* ----------------------------------------------------------
+   17. STATISZTIKAI ÉRTÉKEK
+---------------------------------------------------------- */
+
 /* Bootstrap Toast and Modal styles are defined in the FORGE theme at the end. */
 .stat-value {
     color:var(--lime);
@@ -517,6 +589,10 @@ p {
     font-weight:750;
     letter-spacing:-.05em
 }
+/* ----------------------------------------------------------
+   18. RESZPONZÍV NÉZET - 1100PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:1100px) {
     .container {
         width:calc(100% - 52px)
@@ -536,6 +612,10 @@ p {
         padding-right:8px
     }
 }
+/* ----------------------------------------------------------
+   19. RESZPONZÍV NÉZET - 820PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:820px) {
     .site-header {
         height:70px
@@ -595,6 +675,10 @@ p {
         grid-template-columns:repeat(2,minmax(0,1fr))
     }
 }
+/* ----------------------------------------------------------
+   20. RESZPONZÍV NÉZET - 570PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:570px) {
     .container {
         width:calc(100% - 32px)
@@ -649,6 +733,10 @@ p {
 
 
 /* ----------------------------------------------------------
+   21. NAVBAR - LOGÓ ÉS FELIRAT
+---------------------------------------------------------- */
+
+/* ----------------------------------------------------------
    NAVBAR - LOGÓ ÉS FELIRAT EGYMÁS MELLETT
 ---------------------------------------------------------- */
 
@@ -700,6 +788,10 @@ p {
 }
 
 /* ----------------------------------------------------------
+   22. NAVBAR - LOGÓ MOBILON
+---------------------------------------------------------- */
+
+/* ----------------------------------------------------------
    NAVBAR - MOBILOS LOGÓMÉRET
 ---------------------------------------------------------- */
 
@@ -727,6 +819,10 @@ p {
 
 
 
+/* ----------------------------------------------------------
+   23. BOOTSTRAP ÉS FORGE TÉMA
+---------------------------------------------------------- */
+
 /* ================================================================
    BOOTSTRAP 5.3.6 + FORGE TÉMA
    A Bootstrap alapstílusai után töltődik be ez a közös CSS.
@@ -734,6 +830,10 @@ p {
    ================================================================ */
 :root { color-scheme: dark; }
 body[data-bs-theme="dark"] { --bs-body-bg:#050505; --bs-body-color:#f4f4f4; --bs-border-color:#292929; }
+/* ----------------------------------------------------------
+   24. BOOTSTRAP NAVBAR ÉS LENYÍLÓ MENÜ
+---------------------------------------------------------- */
+
 .site-header .navbar-brand { margin:0; padding:0; }
 .site-header .navbar-collapse { flex:1; align-items:center; }
 .site-header .nav-links { margin-left:auto; display:flex; flex-direction:row; gap:27px; align-items:center; }
@@ -750,6 +850,10 @@ body[data-bs-theme="dark"] { --bs-body-bg:#050505; --bs-body-color:#f4f4f4; --bs
 .forge-dropdown .dropdown-item { color:#ddd; font-size:12px; padding:11px; border-radius:3px; }
 .forge-dropdown .dropdown-item:hover,.forge-dropdown .dropdown-item:focus { background:#252525; color:var(--lime); }
 .site-header .nav-links .mobile-shortcuts { display:none; }
+/* ----------------------------------------------------------
+   25. BOOTSTRAP ÉRTESÍTÉSEK ÉS MODÁLIS ABLAKOK
+---------------------------------------------------------- */
+
 .forge-toast { position:fixed; right:24px; bottom:22px; top:auto; left:auto; z-index:3000; color:var(--lime) !important; border:1px solid var(--lime) !important; background:#171717 !important; }
 .forge-toast .toast-body { padding:15px 19px; }
 .forge-modal .modal-dialog { max-width:490px; }
@@ -759,6 +863,10 @@ body[data-bs-theme="dark"] { --bs-body-bg:#050505; --bs-body-color:#f4f4f4; --bs
 .forge-modal .modal-body { padding:20px 15px; }
 .forge-modal .btn-close { filter:invert(1); opacity:.8; }
 .forge-modal .btn-close:hover { opacity:1; }
+/* ----------------------------------------------------------
+   26. BOOTSTRAP ŰRLAPOK ÉS TÁBLÁZATOK
+---------------------------------------------------------- */
+
 body .form-control,body .form-select { background-color:#090909; border:1px solid #343434; color:#ededed; font-size:12px; }
 body .form-control:focus,body .form-select:focus { background:#101010; border-color:var(--lime); color:#fff; box-shadow:0 0 0 1px #cfff0030; }
 body .form-control::placeholder { color:#777; }
@@ -767,6 +875,10 @@ body .form-check-input:checked { background-color:var(--lime); border-color:var(
 body .form-check-input:focus { box-shadow:0 0 0 2px #cfff0040; border-color:var(--lime); }
 body .table { --bs-table-bg:transparent; --bs-table-color:#ddd; --bs-table-border-color:#292929; --bs-table-hover-bg:#1c1c1c; --bs-table-hover-color:#fff; margin:0; }
 body .btn:focus-visible { outline:2px solid var(--lime); outline-offset:2px; box-shadow:none; }
+/* ----------------------------------------------------------
+   27. BOOTSTRAP KÁRTYÁK ÉS OSZLOPOK
+---------------------------------------------------------- */
+
 /* Kártyák Bootstrap oszlopokban; nem a saját CSS-grid határozza meg a töréspontokat. */
 .trainer-grid.row,.price-cards.row,.workout-features.row,.classes-grid.row,
 .contact-columns.row,.admin-stats.row,.admin-landing-grid.row,.about-cards.row {
@@ -783,6 +895,10 @@ body .btn:focus-visible { outline:2px solid var(--lime); outline-offset:2px; box
 .about-cards.row > [class*="col-"] > .about-card { height:100%; }
 .auth-panel.row { display:flex; flex-wrap:wrap; grid-template-columns:none; gap:0; }
 .auth-panel.row > [class*="col-"] { min-width:0; }
+/* ----------------------------------------------------------
+   28. BOOTSTRAP RESZPONZÍV NÉZET - 992PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:991.98px) {
   .site-header { height:auto; min-height:70px; }
   .site-header .nav-wrap { min-height:70px; flex-wrap:wrap; }
@@ -794,10 +910,91 @@ body .btn:focus-visible { outline:2px solid var(--lime); outline-offset:2px; box
   .site-header .nav-actions { margin:12px 0 0; padding:10px 0 0; border-left:0; gap:15px; justify-content:space-between; }
   .site-header .nav-actions .account-link { font-size:12px; }
 }
+/* ----------------------------------------------------------
+   29. BOOTSTRAP RESZPONZÍV NÉZET - 576PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:575.98px) {
   .forge-toast { right:12px; left:12px; width:auto; }
   .auth-panel.row { padding:12px; }
 }
 
+/* ----------------------------------------------------------
+   30. MODÁLIS ABLAK SZÖVEGEI
+---------------------------------------------------------- */
+
 .forge-modal .modal-body p { color:#aaa; line-height:1.65; margin-bottom:16px; }
 .forge-modal .modal-body strong { color:#fff; }
+
+
+/* ----------------------------------------------------------
+   BEJELENTKEZETT FELHASZNÁLÓ - PROFILKÉP
+---------------------------------------------------------- */
+
+.forge-profile-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.forge-profile-image {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--lime);
+    object-fit: cover;
+    background: #222222;
+}
+
+.forge-profile-name {
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   PROFILKÉP - MOBILOS NÉZET
+---------------------------------------------------------- */
+
+@media (max-width: 576px) {
+    .forge-profile-image {
+        width: 32px;
+        height: 32px;
+    }
+
+    .forge-profile-name {
+        display: none;
+    }
+}
+
+
+/* ----------------------------------------------------------
+   BEJELENTKEZETT FELHASZNÁLÓ - KIJELENTKEZÉS
+---------------------------------------------------------- */
+
+.forge-logout {
+    font-size: 10px;
+    padding: 8px 12px;
+    min-height: 32px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+.forge-logout:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+/* ----------------------------------------------------------
+   KIJELENTKEZÉS - MOBILOS NÉZET
+---------------------------------------------------------- */
+
+@media (max-width: 576px) {
+    .forge-logout {
+        font-size: 9px;
+        padding: 7px 9px;
+    }
+}

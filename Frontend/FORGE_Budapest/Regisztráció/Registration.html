@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,12 +17,28 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="register">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. REGISZTRÁCIÓS OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container auth-frame">
     <section class="auth-panel auth-registration row g-4">
+
+<!-- ----------------------------------------------------------
+   4. BAL OLDALI REGISZTRÁCIÓS ŰRLAP
+---------------------------------------------------------- -->
+
      <div class="auth-lead register-lead col-12 col-lg-6">
       <form id="register-form">
        <a class="back-link" href="../Bejelentkezés/Login.html">
@@ -28,34 +50,64 @@
        <p class="register-intro">
         Készíts új fiókot pár egyszerű lépésben
        </p>
+
+<!-- ----------------------------------------------------------
+   5. FELHASZNÁLÓNÉV MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="name">
          FELHASZNÁLÓNÉV
         </label>
         <input class="form-control" id="name" placeholder="Felhasználónév" required=""/>
        </div>
+
+<!-- ----------------------------------------------------------
+   6. E-MAIL CÍM MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="email">
          E-MAIL CÍM
         </label>
         <input class="form-control" id="email" placeholder="pelda@gmail.com" required="" type="email"/>
        </div>
+
+<!-- ----------------------------------------------------------
+   7. JELSZÓ MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="password">
          JELSZÓ
         </label>
         <input class="form-control" id="password" minlength="6" placeholder="••••••••" required="" type="password"/>
        </div>
+
+<!-- ----------------------------------------------------------
+   8. JELSZÓ MEGERŐSÍTÉSE
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label for="password2">
          JELSZÓ ÚJRA
         </label>
         <input class="form-control" id="password2" minlength="6" placeholder="••••••••" required="" type="password"/>
        </div>
+
+<!-- ----------------------------------------------------------
+   9. FELTÉTELEK ELFOGADÁSA
+---------------------------------------------------------- -->
+
        <label class="checkbox-row">
         <input checked="" class="form-check-input" required="" type="checkbox"/>
         Elfogadom a feltételeket
        </label>
+
+<!-- ----------------------------------------------------------
+   10. REGISZTRÁCIÓ GOMB ÉS HIBAÜZENET
+---------------------------------------------------------- -->
+
        <button class="btn auth-submit" type="submit">
         REGISZTRÁCIÓ
        </button>
@@ -63,6 +115,11 @@
        </p>
       </form>
      </div>
+
+<!-- ----------------------------------------------------------
+   11. JOBB OLDALI BEMUTATKOZÓ RÉSZ
+---------------------------------------------------------- -->
+
      <aside class="register-right col-12 col-lg-6">
       <span class="eyebrow">
        ÚJ FIÓK
@@ -77,7 +134,17 @@
       <p>
        Csatlakozz a Forge közösségéhez, foglalj órákat, kezeld bérleted és kövesd a fejlődésed.
       </p>
+
+<!-- ----------------------------------------------------------
+   12. REGISZTRÁCIÓ ELŐNYEI
+---------------------------------------------------------- -->
+
       <div class="auth-benefits">
+
+<!-- ----------------------------------------------------------
+   13. BÉRLETEK KEZELÉSE
+---------------------------------------------------------- -->
+
        <div>
         <b>
          ●
@@ -91,6 +158,11 @@
          </small>
         </span>
        </div>
+
+<!-- ----------------------------------------------------------
+   14. ÓRAFOGLALÁS
+---------------------------------------------------------- -->
+
        <div>
         <b>
          ●
@@ -104,6 +176,11 @@
          </small>
         </span>
        </div>
+
+<!-- ----------------------------------------------------------
+   15. SZEMÉLYRE SZABOTT ÉLMÉNY
+---------------------------------------------------------- -->
+
        <div>
         <b>
          ●
@@ -118,6 +195,11 @@
         </span>
        </div>
       </div>
+
+<!-- ----------------------------------------------------------
+   16. BEJELENTKEZÉSI GOMBOK
+---------------------------------------------------------- -->
+
       <div class="register-cta">
        <a class="btn btn-outline" href="../Bejelentkezés/Login.html">
         MÁR VAN FIÓKOD?
@@ -130,14 +212,31 @@
     </section>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   17. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   18. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   19. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   20. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>

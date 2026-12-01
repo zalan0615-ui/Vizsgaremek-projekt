@@ -1,6 +1,20 @@
+
+/* ============================================================
+   EDZÉSEK OLDAL - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. EDZÉSEK OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .workout-page {
     padding:58px 0 0
 }
+
+/* ----------------------------------------------------------
+   2. EDZÉSEK BEMUTATKOZÓ RÉSZE
+---------------------------------------------------------- */
+
 .workout-hero {
     display:grid;
     grid-template-columns:1.13fr .87fr;
@@ -12,6 +26,11 @@
     font-size:clamp(57px,6.1vw,92px);
     margin-bottom:18px
 }
+
+/* ----------------------------------------------------------
+   3. EDZÉSEK KÉP ÉS KÉPFELIRAT
+---------------------------------------------------------- */
+
 .workout-photo {
     min-height:248px;
     border:1px solid #2b2b2b;
@@ -36,6 +55,11 @@
     font-size:12px;
     color:#b2b2b2
 }
+
+/* ----------------------------------------------------------
+   4. EDZÉSPROGRAMOK KÁRTYÁINAK ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .workout-features {
     display:grid;
     grid-template-columns:repeat(4,1fr);
@@ -49,6 +73,11 @@
     padding:21px;
     min-height:182px
 }
+
+/* ----------------------------------------------------------
+   5. EDZÉSPROGRAMOK KÁRTYÁINAK TARTALMA
+---------------------------------------------------------- */
+
 .feature-card>span {
     font-size:13px;
     color:var(--lime);
@@ -62,6 +91,11 @@
     color:#9c9c9c;
     font-size:11px
 }
+
+/* ----------------------------------------------------------
+   6. EDZÉSEK ALSÓ FELHÍVÁSA
+---------------------------------------------------------- */
+
 .workout-action {
     margin:17px 0 0;
     padding:22px 26px;
@@ -85,6 +119,11 @@
 .workout-action .btn {
     min-width:116px
 }
+
+/* ----------------------------------------------------------
+   7. RESZPONZÍV NÉZET - 800PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:800px) {
     .workout-hero {
         grid-template-columns:1fr
@@ -96,6 +135,11 @@
         grid-template-columns:repeat(2,1fr)
     }
 }
+
+/* ----------------------------------------------------------
+   8. RESZPONZÍV NÉZET - 570PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:570px) {
     .workout-page {
         padding:34px 0 0
@@ -115,6 +159,10 @@
         align-items:stretch
     }
 }
+
+/* ----------------------------------------------------------
+   9. BOOTSTRAP EDZÉSPROGRAM KÁRTYÁK
+---------------------------------------------------------- */
 
 /* A négy program a Bootstrap reszponzív oszlopaiban jelenik meg. */
 .workout-features.row .feature-card { width:100%; }

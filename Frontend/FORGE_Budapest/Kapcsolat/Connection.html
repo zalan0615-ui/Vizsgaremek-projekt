@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +17,27 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="contact">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. KAPCSOLAT OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container contact-page">
+
+<!-- ----------------------------------------------------------
+   4. KAPCSOLAT OLDAL CÍMSORA
+---------------------------------------------------------- -->
+
     <section class="page-heading mb-2">
      <span class="eyebrow">
       KAPCSOLAT
@@ -33,30 +55,60 @@
       Írj nekünk vagy ugorj be személyesen.
      </p>
     </section>
+
+<!-- ----------------------------------------------------------
+   5. KAPCSOLATFELVÉTELI OSZLOPOK
+---------------------------------------------------------- -->
+
     <div class="contact-columns row g-3">
+
+<!-- ----------------------------------------------------------
+   6. KAPCSOLATFELVÉTELI ŰRLAP
+---------------------------------------------------------- -->
+
      <div class="col-12 col-lg-6">
       <form class="contact-card h-100" id="contact-form">
        <h3>
         ÍRJ NEKÜNK
        </h3>
+
+<!-- ----------------------------------------------------------
+   7. NÉV MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label class="sr-only" for="name">
          Név
         </label>
         <input class="form-control" id="name" placeholder="Név" required=""/>
        </div>
+
+<!-- ----------------------------------------------------------
+   8. E-MAIL CÍM MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label class="sr-only" for="email">
          E-mail cím
         </label>
         <input class="form-control" id="email" placeholder="E-mail cím" required="" type="email"/>
        </div>
+
+<!-- ----------------------------------------------------------
+   9. ÜZENET MEGADÁSA
+---------------------------------------------------------- -->
+
        <div class="field mb-3">
         <label class="sr-only" for="message">
          Üzenet
         </label>
         <textarea class="form-control" id="message" placeholder="Üzenet" required=""></textarea>
        </div>
+
+<!-- ----------------------------------------------------------
+   10. ÜZENET KÜLDÉSE ÉS VISSZAJELZÉS
+---------------------------------------------------------- -->
+
        <button class="btn" type="submit">
         ÜZENET KÜLDÉSE
        </button>
@@ -64,12 +116,22 @@
        </div>
       </form>
      </div>
+
+<!-- ----------------------------------------------------------
+   11. ELÉRHETŐSÉGEK KÁRTYÁJA
+---------------------------------------------------------- -->
+
      <div class="col-12 col-lg-6">
       <aside class="contact-card h-100">
        <h3>
         ELÉRHETŐSÉGEK
        </h3>
        <div class="contact-details">
+
+<!-- ----------------------------------------------------------
+   12. CÍM ÉS HELYSZÍN
+---------------------------------------------------------- -->
+
         <div>
          <span>
           CÍM
@@ -82,6 +144,11 @@
           </small>
          </p>
         </div>
+
+<!-- ----------------------------------------------------------
+   13. NYITVATARTÁS
+---------------------------------------------------------- -->
+
         <div>
          <span>
           NYITVATARTÁS
@@ -90,6 +157,11 @@
           0–24 minden nap
          </p>
         </div>
+
+<!-- ----------------------------------------------------------
+   14. TELEFONOS ELÉRHETŐSÉG
+---------------------------------------------------------- -->
+
         <div>
          <span>
           TELEFON
@@ -98,6 +170,11 @@
           +36 30 123 4567
          </p>
         </div>
+
+<!-- ----------------------------------------------------------
+   15. E-MAIL ELÉRHETŐSÉG
+---------------------------------------------------------- -->
+
         <div>
          <span>
           E-MAIL
@@ -106,6 +183,11 @@
           hello@forgebudapest.hu
          </p>
         </div>
+
+<!-- ----------------------------------------------------------
+   16. TÉRKÉP HELYE
+---------------------------------------------------------- -->
+
         <div aria-label="Térkép helye" class="map-placeholder">
          Google Map helye
         </div>
@@ -115,14 +197,31 @@
     </div>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   17. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   18. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   19. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   20. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>

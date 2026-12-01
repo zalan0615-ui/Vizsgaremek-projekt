@@ -3,52 +3,167 @@
    REGISZTRÁCIÓ - FORGE BUDAPEST
 ============================================================ */
 
+/* ----------------------------------------------------------
+   1. BACKEND KAPCSOLAT IMPORTÁLÁSA
+---------------------------------------------------------- */
+
 import { apiPost } from "../mindegyik oldalhoz/osszekotes.js";
 
-/* ----------------------------------------------------------
-   1. REGISZTRÁCIÓS ŰRLAP ÉS ÜZENET KIVÁLASZTÁSA
----------------------------------------------------------- */
+console.log("[REGISTER] Regisztrációs modul betöltve.");
 
-/** Regisztráció – kizárólag a böngészős demonstrációhoz. */
-const registerForm = document.querySelector('#register-form');
-const registerMessage = document.querySelector('#register-message');
+// Ezt az útvonalat ellenőrizni kell a backendben.
+const REGISTER_ENDPOINT = "/api/auth/register";
 
 /* ----------------------------------------------------------
-   2. REGISZTRÁCIÓS ŰRLAP ELKÜLDÉSE
+   2. REGISZTRÁCIÓS ŰRLAP ÉS HTML ELEMEK
 ---------------------------------------------------------- */
 
-registerForm.addEventListener('submit', (event) => {
-  event.preventDefault();
+const registerForm = document.querySelector("#register-form");
+const registerMessage = document.querySelector("#register-message");
 
-  /* ----------------------------------------------------------
-     3. FELHASZNÁLÓI ADATOK BEOLVASÁSA
-  ---------------------------------------------------------- */
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const passwordInput = document.querySelector("#password");
+const confirmPasswordInput = document.querySelector("#password2");
 
-  const name = registerForm.querySelector('#name').value;
-  const email = registerForm.querySelector('#email').value;
-  const password = registerForm.querySelector('#password').value;
-  const confirmPassword = registerForm.querySelector('#password2').value;
-
-  /* ----------------------------------------------------------
-     4. JELSZAVAK EGYEZÉSÉNEK ELLENŐRZÉSE
-  ---------------------------------------------------------- */
-
-  if (password !== confirmPassword) {
-    registerMessage.textContent = 'A két jelszó nem egyezik!';
-    return;
-  }
-
-  /* ----------------------------------------------------------
-     5. FELHASZNÁLÓ MENTÉSE ÉS BEJELENTKEZTETÉSE
-  ---------------------------------------------------------- */
-
-  FORGE.store.set('user', { name, email, password });
-  FORGE.store.set('session', { name, email });
-
-  /* ----------------------------------------------------------
-     6. SIKERES REGISZTRÁCIÓ ÉS ÁTIRÁNYÍTÁS
-  ---------------------------------------------------------- */
-
-  FORGE.notify('Demófiók létrehozva!');
-  window.location.href = FORGE.url('personal');
+console.log("[REGISTER] HTML elemek:", {
+    form: !!registerForm,
+    message: !!registerMessage,
+    name: !!nameInput,
+    email: !!emailInput,
+    password: !!passwordInput,
+    confirmPassword: !!confirmPasswordInput
 });
+
+/* ----------------------------------------------------------
+   3. HTML ELEMEK ELLENŐRZÉSE
+---------------------------------------------------------- */
+
+if (!registerForm || !registerMessage || !nameInput ||
+    !emailInput || !passwordInput || !confirmPasswordInput) {
+
+    console.error("[REGISTER] Hiányzó HTML elem! Ellenőrizd az ID-kat.");
+
+} else {
+
+    /* ----------------------------------------------------------
+       4. REGISZTRÁCIÓS ŰRLAP ELKÜLDÉSE
+    ---------------------------------------------------------- */
+
+    registerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        console.log("[REGISTER] Regisztrációs gomb megnyomva.");
+
+        /* ----------------------------------------------------------
+           5. FELHASZNÁLÓI ADATOK BEOLVASÁSA
+        ---------------------------------------------------------- */
+
+        const username = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        const submitButton =
+            registerForm.querySelector('button[type="submit"]');
+
+        registerMessage.textContent = "";
+        registerMessage.style.color = "#ff7c7c";
+
+        /* ----------------------------------------------------------
+           6. ADATOK ELLENŐRZÉSE
+        ---------------------------------------------------------- */
+
+        if (!username || !email || !password || !confirmPassword) {
+            console.error("[REGISTER] Hiányzó regisztrációs adat.");
+
+            registerMessage.textContent =
+                "Minden mezőt ki kell tölteni!";
+            return;
+        }
+
+        if (password.length < 6) {
+            console.error("[REGISTER] Túl rövid jelszó.");
+
+            registerMessage.textContent =
+                "A jelszónak legalább 6 karakterből kell állnia!";
+            return;
+        }
+
+        /* ----------------------------------------------------------
+           7. JELSZAVAK EGYEZÉSÉNEK ELLENŐRZÉSE
+        ---------------------------------------------------------- */
+
+        if (password !== confirmPassword) {
+            console.error("[REGISTER] A két jelszó nem egyezik.");
+
+            registerMessage.textContent =
+                "A két jelszó nem egyezik!";
+            return;
+        }
+
+        /* ----------------------------------------------------------
+           8. REGISZTRÁCIÓ ELKÜLDÉSE A BACKENDNEK
+        ---------------------------------------------------------- */
+
+        try {
+            if (submitButton) submitButton.disabled = true;
+
+            console.log("[REGISTER] Backend regisztráció indítása.");
+
+            const result = await apiPost(REGISTER_ENDPOINT, {
+                username,
+                email,
+                password
+            });
+
+            console.log("[REGISTER] Backend válasz sikeres.");
+            console.log("[REGISTER] Token érkezett:", !!result?.token);
+
+            /* ----------------------------------------------------------
+               9. REGISZTRÁCIÓ ÉS BEJELENTKEZÉS ELVÁLASZTÁSA
+            ---------------------------------------------------------- */
+
+            // A regisztráció nem jelent automatikus bejelentkezést.
+            // Nem mentünk JWT-t, és nem állítjuk át a heIsLogin értékét.
+
+            console.log("[REGISTER] Regisztráció sikeres.");
+            console.log("[REGISTER] Bejelentkezés külön szükséges.");
+
+            /* ----------------------------------------------------------
+               10. SIKERES REGISZTRÁCIÓ
+            ---------------------------------------------------------- */
+
+            registerMessage.style.color = "#cfff00";
+            registerMessage.textContent =
+                "Sikeres regisztráció! Most már bejelentkezhetsz.";
+
+            FORGE.notify("Sikeres regisztráció!");
+
+            registerForm.reset();
+
+            /* ----------------------------------------------------------
+               11. ÁTIRÁNYÍTÁS A BEJELENTKEZÉSHEZ
+            ---------------------------------------------------------- */
+
+            window.location.href = FORGE.url("login");
+
+        } catch (error) {
+
+            /* ----------------------------------------------------------
+               12. HIBA MEGJELENÍTÉSE
+            ---------------------------------------------------------- */
+
+            console.error("[REGISTER] REGISZTRÁCIÓS HIBA:", error);
+            console.error("[REGISTER] Hiba típusa:", error.name);
+            console.error("[REGISTER] Hibaüzenet:", error.message);
+
+            registerMessage.style.color = "#ff7c7c";
+            registerMessage.textContent =
+                "Sikertelen regisztráció! " + error.message;
+
+        } finally {
+            if (submitButton) submitButton.disabled = false;
+        }
+    });
+}

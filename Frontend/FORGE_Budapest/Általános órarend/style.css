@@ -1,3 +1,12 @@
+
+/* ============================================================
+   ÁLTALÁNOS ÓRAREND - FORGE BUDAPEST
+============================================================ */
+
+/* ----------------------------------------------------------
+   1. ÓRAREND OLDAL CÍMSORA
+---------------------------------------------------------- */
+
 .schedule-page .page-heading {
     padding-top:39px;
     padding-bottom:10px
@@ -5,6 +14,11 @@
 .schedule-page h1 {
     font-size:clamp(57px,6.3vw,96px)
 }
+
+/* ----------------------------------------------------------
+   2. ÓRAREND FEJLÉC ÉS NAVIGÁCIÓS GOMBOK
+---------------------------------------------------------- */
+
 .schedule-head-links {
     display:flex;
     justify-content:space-between;
@@ -16,6 +30,11 @@
     padding:7px 22px;
     font-size:10px
 }
+
+/* ----------------------------------------------------------
+   3. ÓRAREND KERET ÉS GÖRGETÉS
+---------------------------------------------------------- */
+
 .schedule-shell {
     background:#080808;
     border:1px solid #303030;
@@ -26,6 +45,11 @@
     overflow-x:auto;
     scrollbar-color:var(--lime) #161616
 }
+
+/* ----------------------------------------------------------
+   4. ÓRAREND TÁBLÁZAT ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .schedule-board {
     min-width:850px;
     display:grid;
@@ -35,6 +59,11 @@
     border-top:1px solid #272727;
     border-left:1px solid #272727
 }
+
+/* ----------------------------------------------------------
+   5. ÓRAREND CELLÁK ÉS OSZLOPFEJLÉCEK
+---------------------------------------------------------- */
+
 .schedule-board .cell {
     border-right:1px solid #282828;
     border-bottom:1px solid #242424;
@@ -51,6 +80,11 @@
     color:#c9c9c9;
     font-weight:750
 }
+
+/* ----------------------------------------------------------
+   6. IDŐPONTOK MEGJELENÍTÉSE
+---------------------------------------------------------- */
+
 .schedule-board .time-cell {
     font-size:9px;
     color:#aaa;
@@ -62,6 +96,11 @@
 .schedule-board .time-cell span {
     transform:translateY(-5px)
 }
+
+/* ----------------------------------------------------------
+   7. FOGLALKOZÁS KÁRTYÁK
+---------------------------------------------------------- */
+
 .schedule-board .schedule-event {
     margin:2px 4px;
     z-index:2;
@@ -89,10 +128,20 @@
     font-size:9px;
     color:#e7e7e7
 }
+
+/* ----------------------------------------------------------
+   8. FOGLALKOZÁSOK HOVER EFFEKTJE
+---------------------------------------------------------- */
+
 .schedule-board .schedule-event:hover {
     filter:brightness(1.15);
     outline:1px solid #eee
 }
+
+/* ----------------------------------------------------------
+   9. JELMAGYARÁZAT ELRENDEZÉSE
+---------------------------------------------------------- */
+
 .schedule-legend {
     border:1px solid #252525;
     background:#090909;
@@ -113,6 +162,11 @@
     height:12px;
     display:block
 }
+
+/* ----------------------------------------------------------
+   10. RESZPONZÍV NÉZET - 600PX ALATT
+---------------------------------------------------------- */
+
 @media(max-width:600px) {
     .schedule-page .page-heading {
         padding-top:23px
@@ -124,6 +178,10 @@
         min-width:790px
     }
 }
+
+/* ----------------------------------------------------------
+   11. JELMAGYARÁZAT SZÍNEI
+---------------------------------------------------------- */
 
 /* A jelmagyarázat színei külön CSS-ben vannak. */
 .schedule-legend .legend-1 { background:#aa4176; }

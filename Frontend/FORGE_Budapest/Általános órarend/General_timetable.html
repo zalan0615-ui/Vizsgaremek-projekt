@@ -1,5 +1,11 @@
+
 <!doctype html>
 <html lang="hu">
+
+<!-- ----------------------------------------------------------
+   1. OLDAL FEJLÉCE ÉS CSS FÁJLOK
+---------------------------------------------------------- -->
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -11,11 +17,27 @@
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
+
  <body data-bs-theme="dark" data-page="schedule">
+
+<!-- ----------------------------------------------------------
+   2. NAVBAR - KÖZÖS FEJLÉC
+---------------------------------------------------------- -->
+
   <header id="site-header">
   </header>
+
+<!-- ----------------------------------------------------------
+   3. ÓRAREND OLDAL FŐ ELRENDEZÉSE
+---------------------------------------------------------- -->
+
   <main class="page-main">
    <div class="container schedule-page">
+
+<!-- ----------------------------------------------------------
+   4. ÁLTALÁNOS ÓRAREND CÍMSORA
+---------------------------------------------------------- -->
+
     <section class="page-heading mb-2">
      <span class="eyebrow">
       ÁLTALÁNOS ÓRAREND
@@ -27,6 +49,11 @@
       Foglalkozások és csoportos órák a hét minden fontosabb napján.
      </p>
     </section>
+
+<!-- ----------------------------------------------------------
+   5. ÓRAREND NAVIGÁCIÓS GOMBJAI
+---------------------------------------------------------- -->
+
     <div class="schedule-head-links">
      <a class="btn" href="../Saját órarend/Personal_timetable.html">
       Saját órarend
@@ -35,12 +62,22 @@
       Jelentkezés
      </a>
     </div>
+
+<!-- ----------------------------------------------------------
+   6. ÓRAREND TÁBLÁZAT
+---------------------------------------------------------- -->
+
     <section class="schedule-shell">
      <div class="schedule-overflow">
       <div class="schedule-board" id="timetable">
       </div>
      </div>
     </section>
+
+<!-- ----------------------------------------------------------
+   7. ÓRAREND JELMAGYARÁZATA
+---------------------------------------------------------- -->
+
     <div class="schedule-legend">
      <span>
       <i class="legend-1">
@@ -65,14 +102,31 @@
     </div>
    </div>
   </main>
+
+<!-- ----------------------------------------------------------
+   8. LÁBLÉC
+---------------------------------------------------------- -->
+
   <footer id="site-footer">
   </footer>
-  
+
+<!-- ----------------------------------------------------------
+   9. BOOTSTRAP JAVASCRIPT BETÖLTÉSE
+---------------------------------------------------------- -->
+
 <!-- Bootstrap -->
 <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
 
+<!-- ----------------------------------------------------------
+   10. KÖZÖS FRONTEND FUNKCIÓK
+---------------------------------------------------------- -->
+
 <!-- Közös frontend funkciók -->
 <script src="../mindegyik oldalhoz/mindegyikhez.js"></script>
+
+<!-- ----------------------------------------------------------
+   11. SAJÁT JAVASCRIPT ÉS BACKEND KAPCSOLAT
+---------------------------------------------------------- -->
 
 <!-- Saját JavaScript, backend importtal -->
 <script type="module" src="script.js"></script>
