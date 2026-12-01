@@ -129,6 +129,7 @@ if (loginForm && emailInput && passwordInput && loginMessage) {
                 throw new Error("Nem sikerült betölteni a felhasználó adatait.");
             }
 
+
             /* ----------------------------------------------------------
                8. MUNKAMENET MENTÉSE
             ---------------------------------------------------------- */
