@@ -50,4 +50,11 @@ public class UserController {
         userService.softDeleteUser(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> userCount() {
+        return ResponseEntity.ok(userService.userCount());
+    }
+
+
 }
