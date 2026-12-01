@@ -63,6 +63,7 @@ public class UserService {
                 .map(this::toResponse)
                 .toList();
     }
+
     //-----------------------------------------------------------------------------
 //UpdateUser
     @Transactional
@@ -90,6 +91,7 @@ public class UserService {
 
         return toResponse(findActiveUser(id));
     }
+
     //-----------------------------------------------------------------------------
 //SoftDeleteUser
     @Transactional
@@ -97,12 +99,12 @@ public class UserService {
         findActiveUser(id);
         userRepository.softDeleteUser(id);
     }
+
     //-----------------------------------------------------------------------------
 //GetUserByID
     public UserResponse getUserById(Integer id) {
         return toResponse(findActiveUser(id));
     }
-
 
 
     //-----------------------------------------------------------------------------
@@ -121,6 +123,9 @@ public class UserService {
                 .isActive(user.getIsActive())
                 .build();
     }
-}
 
+    public Long userCount() {
+        return userRepository.userCount();
+    }
+}
 //---------------------------------------------------------------------------------------------------------//

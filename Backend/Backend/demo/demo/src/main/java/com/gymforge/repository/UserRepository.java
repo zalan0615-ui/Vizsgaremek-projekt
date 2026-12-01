@@ -103,4 +103,11 @@ public class UserRepository {
         List<User> result = query.getResultList();
         return result.stream().findFirst();
     }
+
+    public Long userCount() {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("UserCounter");
+        List<Object> result = query.getResultList();
+        return ((Number) result.get(0)).longValue();
+    }
+
 }
