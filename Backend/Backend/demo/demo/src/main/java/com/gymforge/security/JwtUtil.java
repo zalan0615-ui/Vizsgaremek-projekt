@@ -24,7 +24,6 @@ public class JwtUtil {
         this.expirationMs = expirationMs;
     }
 
-    // Token gyártás: email, id, role (USER / ADMIN) kerül bele
     public String generateToken(Integer id, String email, String role) {
         Date now = new Date();
         return Jwts.builder()
