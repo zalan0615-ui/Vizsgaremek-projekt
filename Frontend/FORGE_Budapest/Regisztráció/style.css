@@ -338,3 +338,7 @@
 
 /* A regisztráció panelje mobilon egymás alá kerül. */
 .auth-panel.row { align-items:stretch; }
+
+#generate-password {
+    margin-bottom:10px;
+}

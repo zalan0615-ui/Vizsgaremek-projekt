@@ -12,7 +12,7 @@ import { apiPost } from "../mindegyik oldalhoz/osszekotes.js";
 console.log("[REGISTER] Regisztrációs modul betöltve.");
 
 // Ezt az útvonalat ellenőrizni kell a backendben.
-const REGISTER_ENDPOINT = "/api/auth/register";
+const REGISTER_ENDPOINT = "/api/users";
 
 /* ----------------------------------------------------------
    2. REGISZTRÁCIÓS ŰRLAP ÉS HTML ELEMEK
@@ -82,11 +82,11 @@ if (!registerForm || !registerMessage || !nameInput ||
             return;
         }
 
-        if (password.length < 6) {
+        if (password.length < 8) {
             console.error("[REGISTER] Túl rövid jelszó.");
 
             registerMessage.textContent =
-                "A jelszónak legalább 6 karakterből kell állnia!";
+                "A jelszónak legalább 8 karakterből kell állnia!";
             return;
         }
 
@@ -166,4 +166,19 @@ if (!registerForm || !registerMessage || !nameInput ||
             if (submitButton) submitButton.disabled = false;
         }
     });
+}
+
+            /* ----------------------------------------------------------
+               13. JELSZÓ GENERÁLÁSA
+            ---------------------------------------------------------- */
+
+function generatePassword() {
+    const length = 12;
+    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=";
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        password += charset.charAt(Math.floor(Math.random() * charset.length));
+    }
+    document.getElementById("password").value = password;
+    document.getElementById("password2").value = password;
 }

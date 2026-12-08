@@ -11,14 +11,14 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <meta content="#050505" name="theme-color"/>
   <title>
-   Bejelentkezés | FORGE Budapest
+   User Login | FORGE Budapest
   </title>
   <link href="../assets/bootstrap/bootstrap.min.css" rel="stylesheet"/>
   <link href="../mindegyik oldalhoz/General.css" rel="stylesheet"/>
   <link href="style.css" rel="stylesheet"/>
  </head>
 
- <body data-bs-theme="dark" data-page="login">
+ <body data-bs-theme="dark" data-page="user-login"></body>
 
 <!-- ----------------------------------------------------------
    2. NAVBAR - KÖZÖS FEJLÉC
@@ -122,11 +122,18 @@
 ---------------------------------------------------------- -->
 
        <div class="field mb-3">
-        <label for="email">
-         FELHASZNÁLÓNÉV VAGY E-MAIL
-        </label>
-        <input class="form-control" id="email" placeholder="pelda@gmail.com" required="" type="email" value="pelddsffaaakam@gmail.com"/>
-       </div>
+    <label for="email">
+        FELHASZNÁLÓNÉV VAGY E-MAIL
+    </label>
+    <input
+        class="form-control"
+        id="email"
+        name="identifier"
+        placeholder="Felhasználónév vagy e-mail cím"
+        required
+        type="text"
+    >
+</div>
 
 <!-- ----------------------------------------------------------
    8. JELSZÓ MEGADÁSA ÉS MEGJELENÍTÉSE
@@ -153,9 +160,9 @@
          <input checked="" class="form-check-input" type="checkbox"/>
          Emlékezz rám
         </label>
-        <a href="#" id="forgot-password">
+        <a href="../Elfelejtett Jelszo/password.html" id="forgot-password">
          Elfelejtetted a jelszavad?
-        </a>
+         </a>
        </div>
 
 

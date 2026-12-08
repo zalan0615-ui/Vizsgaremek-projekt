@@ -46,6 +46,7 @@ if (showPassword && passwordInput) {
     console.warn("[LOGIN] A jelszó megjelenítése gomb nem található.");
 }
 
+
 /* ----------------------------------------------------------
    4. ELFELEJTETT JELSZÓ
 ---------------------------------------------------------- */
@@ -53,11 +54,11 @@ if (showPassword && passwordInput) {
 const forgotPassword = document.querySelector("#forgot-password");
 
 if (forgotPassword) {
-    forgotPassword.addEventListener("click", (event) => {
-        event.preventDefault();
-        FORGE.notify("A jelszó-visszaállítás még nincs bekötve.");
+    forgotPassword.addEventListener("click", () => {
+        console.log("[LOGIN] Jelszó-visszaállító oldal megnyitása.");
     });
 }
+
 
 /* ----------------------------------------------------------
    5. BEJELENTKEZÉS ELKÜLDÉSE
