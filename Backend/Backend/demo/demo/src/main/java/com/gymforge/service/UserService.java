@@ -7,6 +7,7 @@ import com.gymforge.exception.DuplicateResourceException;
 import com.gymforge.exception.ResourceNotFoundException;
 import com.gymforge.model.User;
 import com.gymforge.repository.UserRepository;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -94,6 +95,18 @@ public class UserService {
 
     //-----------------------------------------------------------------------------
 //SoftDeleteUser
+    @Transactional
+    public void UserIsActiveFalse(Integer id) {
+        findActiveUser(id);
+        userRepository.UserIsActiveFalse(id);
+    }
+
+    @Transactional
+    public void UserIsActiveTrue(Integer id) {
+        findActiveUser(id);
+        userRepository.UserIsActiveTrue(id);
+    }
+
     @Transactional
     public void softDeleteUser(Integer id) {
         findActiveUser(id);

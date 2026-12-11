@@ -56,5 +56,19 @@ public class UserController {
         return ResponseEntity.ok(userService.userCount());
     }
 
+    //Átírni
+    @PutMapping("/isActiveTrue/{id}")
+    public ResponseEntity<Void> UserIsActiveTrue(@PathVariable Integer id) {
+        userService.UserIsActiveTrue(id);
+        return ResponseEntity.noContent().build();
+    }
 
-}
+    @PutMapping("/isActiveFalse/{id}")
+    public ResponseEntity<Void> UserIsActiveFalse(@PathVariable Integer id) {
+        userService.UserIsActiveFalse(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    }
+
+

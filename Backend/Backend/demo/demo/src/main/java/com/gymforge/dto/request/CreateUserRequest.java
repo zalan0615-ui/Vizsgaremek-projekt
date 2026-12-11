@@ -1,5 +1,6 @@
 package com.gymforge.dto.request;
 
+import com.gymforge.Validation.StrongPassword;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -24,6 +25,6 @@ public class CreateUserRequest {
 
     //Ha nincs meg a jelszó
     @NotBlank(message = "A jelszó megadása kötelező")
-    @Size(min = 8, max = 100)
+    @StrongPassword(minLength = 10)
     private String password;
 }

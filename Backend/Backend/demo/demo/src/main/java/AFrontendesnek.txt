@@ -28,6 +28,8 @@ com.gymforge:
         JWT token generálás és ellenőrzés
     -service:
         Itt van az üzleti logika, a controller ezeket hívja.
+    -Validation:
+
 
 Application: Ezzel indul el a program.
 

@@ -110,4 +110,26 @@ public class UserRepository {
         return ((Number) result.get(0)).longValue();
     }
 
+    public void UserIsActiveFalse(Integer id) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("UserIsActiveFalse");
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+
+        query.setParameter(1, id);
+
+        query.execute();
+    }
+
+
+    public void UserIsActiveTrue(Integer id){
+    StoredProcedureQuery query = entityManager.createStoredProcedureQuery("UserIsActiveTrue");
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+
+        query.setParameter(1, id);
+
+        query.execute();
+}
+
+
 }
