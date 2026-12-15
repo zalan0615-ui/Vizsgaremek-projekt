@@ -1,15 +1,20 @@
 package com.gymforge.service;
 
 import com.gymforge.dto.request.CreatePasswordResetsRequest;
+import com.gymforge.dto.request.ResetPasswordRequest;
 import com.gymforge.dto.response.PasswordResetsResponse;
 import com.gymforge.exception.ResourceNotFoundException;
 import com.gymforge.model.PasswordResets;
+import com.gymforge.model.User;
 import com.gymforge.repository.PasswordResetsRepository;
+import com.gymforge.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.security.SecureRandom;
 
@@ -19,6 +24,7 @@ import java.security.SecureRandom;
 @Slf4j
 public class PasswordResetsService {
 
+    private final UserRepository userRepository;
     private final PasswordResetsRepository passwordResetsRepository;
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
@@ -46,6 +52,38 @@ public class PasswordResetsService {
 
         return toResponse(saved);
     }
+
+    @Transactional(noRollbackFor = ResponseStatusException.class)
+    public void resetPassword(ResetPasswordRequest request) {
+        PasswordResets reset = passwordResetsRepository.getPasswordResetByEmail(request.getEmail())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Érvénytelen vagy lejárt kód"));
+
+        if (reset.getAttempts() >= 5) {
+            passwordResetsRepository.deletepassword_resets(reset.getUserId());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Érvénytelen vagy lejárt kód");
+        }
+
+        if (!passwordEncoder.matches(request.getCode(), reset.getCodeHash())) {
+            passwordResetsRepository.incrementAttemptspassword_resets(reset.getUserId());
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Érvénytelen vagy lejárt kód");
+        }
+
+        userRepository.updatePassword(reset.getUserId(), passwordEncoder.encode(request.getNewPassword()));
+        passwordResetsRepository.deletepassword_resets(reset.getUserId());
+    }
+
+
+    @Transactional
+    public void incrementAttemptspassword_resets(Integer userId) {
+        passwordResetsRepository.incrementAttemptspassword_resets(userId);
+    }
+
+    @Transactional
+    public void deletepassword_resets(Integer userId) {
+        passwordResetsRepository.deletepassword_resets(userId);
+    }
+
+
 
 
 
@@ -82,5 +120,10 @@ public class PasswordResetsService {
                 .attempts(passwordResets.getAttempts())
                 .email(passwordResets.getEmail())
                 .build();
+    }
+
+    private User findActivePasswordReset(Integer id) {
+        return passwordResetsRepository.getPasswordresetbyId(id)
+                .orElseThrow(() -> new ResourceNotFoundException("A felhasználó nem található"));
     }
 }

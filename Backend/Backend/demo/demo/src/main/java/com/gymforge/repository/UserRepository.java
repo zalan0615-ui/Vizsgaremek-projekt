@@ -78,6 +78,18 @@ public class UserRepository {
         query.execute();
     }
 
+    public void updatePassword(Integer id, String passwordHash) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("updateUserPassworduser");
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+        query.registerStoredProcedureParameter(2, String.class, ParameterMode.IN);
+
+        query.setParameter(1, id);
+        query.setParameter(2, passwordHash);
+
+        query.execute();
+    }
+
 //---------------------------------------------------------------------------------------------------------//
 //Soft Delete User
 

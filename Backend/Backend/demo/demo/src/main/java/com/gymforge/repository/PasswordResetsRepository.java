@@ -2,6 +2,7 @@ package com.gymforge.repository;
 
 
 import com.gymforge.model.PasswordResets;
+import com.gymforge.model.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.ParameterMode;
 import jakarta.persistence.StoredProcedureQuery;
@@ -43,6 +44,35 @@ public class PasswordResetsRepository {
         query.setParameter(3, codeHash);
 
         query.execute();
+    }
+
+    public void incrementAttemptspassword_resets(Integer userId){
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("incrementAttemptspassword_resets");
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+
+        query.setParameter(1, userId);
+        query.execute();
+    }
+
+    public void deletepassword_resets(Integer userId){
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("deletepassword_resets");
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+
+        query.setParameter(1, userId);
+        query.execute();
+    }
+
+
+    public Optional<User> getPasswordresetbyId(Integer id) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getPasswordresetbyId", PasswordResets.class);
+
+        query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
+        query.setParameter(1, id);
+
+        List<User> result = query.getResultList();
+        return result.stream().findFirst();
     }
 
     public void markEmailSent(Integer id) {
