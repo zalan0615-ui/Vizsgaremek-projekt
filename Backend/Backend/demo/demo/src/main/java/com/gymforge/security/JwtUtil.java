@@ -1,5 +1,6 @@
 package com.gymforge.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,7 +36,14 @@ public class JwtUtil {
                 .signWith(key)
                 .compact();
     }
-}
+
+
+    public Claims parseToken(String token) {
+        return Jwts.parser().verifyWith(key).build()
+                .parseSignedClaims(token).getPayload();
+    }
+    }
+
 
 //---------------------------------------------------------------------------------------------------------//
 //Utána nézni ma!!!!!!!!!!!!4

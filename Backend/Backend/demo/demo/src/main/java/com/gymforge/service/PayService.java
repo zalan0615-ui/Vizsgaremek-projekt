@@ -4,7 +4,7 @@ import com.gymforge.dto.request.CreatePayRequest;
 import com.gymforge.dto.response.PayResponse;
 import com.gymforge.exception.ResourceNotFoundException;
 import com.gymforge.model.Pays;
-import com.gymforge.repository.PayRepository;
+import com.gymforge.repository.TrainerSchedulesRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,7 @@ import java.util.List;
 @Slf4j
 public class PayService {
 
-    private final PayRepository payRepository;
+    private final TrainerSchedulesRepository.PayRepository payRepository;
     private final EmailService emailService;
 
 //-----------------------------------------------------------------------------

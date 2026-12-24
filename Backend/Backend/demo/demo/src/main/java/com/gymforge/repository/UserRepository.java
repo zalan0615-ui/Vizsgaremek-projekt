@@ -102,6 +102,17 @@ public class UserRepository {
         query.execute();
     }
 
+    public Optional<User> getUserByEmail(String email) {
+        StoredProcedureQuery query = entityManager
+                .createStoredProcedureQuery("getUserByEmail", User.class);
+
+        query.registerStoredProcedureParameter(1, String.class, ParameterMode.IN);
+        query.setParameter(1, email);
+
+        List<User> result = query.getResultList();
+        return result.stream().findFirst();
+    }
+
 
 //---------------------------------------------------------------------------------------------------------//
 //Get userByEmailorUsername

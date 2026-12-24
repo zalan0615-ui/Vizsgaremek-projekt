@@ -81,6 +81,17 @@ public class AdminRepository {
         query.execute();
     }
 
+    public Optional<Admin> getAdminByEmail(String email) {
+        StoredProcedureQuery query = entityManager
+                .createStoredProcedureQuery("getAdminByEmail", Admin.class);
+
+        query.registerStoredProcedureParameter(1, String.class, ParameterMode.IN);
+        query.setParameter(1, email);
+
+        List<Admin> result = query.getResultList();
+        return result.stream().findFirst();
+    }
+
 //---------------------------------------------------------------------------------------------------------//
 //Soft Delete Admin
 
