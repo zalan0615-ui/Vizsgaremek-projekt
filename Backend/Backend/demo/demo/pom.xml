@@ -78,10 +78,7 @@
             <version>2.3.0</version> <!--Ha hiba itt van. -->
         </dependency>
 
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-security</artifactId>
-        </dependency>
+
 
     </dependencies>
 </project>
