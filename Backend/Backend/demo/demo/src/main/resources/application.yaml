@@ -2,6 +2,26 @@ spring:
   application:
     name: gym-forge-backend
 
+    mail:
+      host: smtp.gmail.com
+      port: 587
+      username: gymforge8@gmail.com
+      password: mcauzpgjoopjrscq
+      properties:
+        mail:
+          smtp:
+            auth: true
+            starttls:
+              enable: true
+            localhost: localhost
+            ssl:
+              protocols: TLSv1.2
+              trust: smtp.gmail.com
+            connectiontimeout: 10000
+            timeout: 10000
+            writetimeout: 10000
+
+
   datasource:
     url: jdbc:mysql://localhost:8889/gym_forge_budapest?useUnicode=true&characterEncoding=utf8&serverTimezone=Europe/Budapest
     username: root
@@ -16,10 +36,16 @@ spring:
       hibernate:
         format_sql: true
 
-jwt:
-  secret: rJ6LZmkA4l8XncNC0jwbGdMzayQeqOBWog2YI1Hx3vsRiP5T
-  expiration-ms: 86400000
+  jwt:
+    secret: rJ6LZmkA4l8XncNC0jwbGdMzayQeqOBWog2YI1Hx3vsRiP5T
+    expiration-ms: 86400000
 
-server:
-  port: 8081
+  google:
+    client-id: 640152967304-a2m3ab3sg9e6mrje3qm6so00e3u0m8t0.apps.googleusercontent.com
 
+  server:
+    port: 8081
+
+app:
+  mail:
+    recipient: gymforge8@gmail.com

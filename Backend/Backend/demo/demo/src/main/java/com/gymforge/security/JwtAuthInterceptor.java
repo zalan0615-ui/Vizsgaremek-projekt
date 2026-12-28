@@ -22,6 +22,15 @@ public class JwtAuthInterceptor implements HandlerInterceptor {
         if (request.getMethod().equals("OPTIONS")){
             return true;
         }
+
+        //GOOGLE BEJELENTKEZÉS!!!
+//---------------------------------------------
+        String uri = request.getRequestURI();
+        if (uri.equals("/api/auth/google")){
+            return true;
+        }
+//---------------------------------------------
+
         String header = request.getHeader("Authorization");
 
         if (header == null || !header.startsWith("Bearer ")){
